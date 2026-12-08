@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schumer's Senate Agenda</title>
+<meta name="claude:search" content="A broadsheet-style newspaper visualization of the incoming Senate Democratic majority agenda for 2027, with a special report comparing six 2026 Democratic winners and an electoral-vote table. Readers scan an At a Glance front page of story tiles, open a popup on any tile, and jump to the matching In Depth section. Styled like a printed front page with masthead, rules, columns and a Senate seat chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Courier+Prime:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a serious front page — measured, factual, a little ceremonial
+   IDEA: a printed broadsheet whose front page "jumps" to inside pages
+   PICTURE: a 100-seat Senate hemicycle showing the 56-seat majority
+   COLOUR and TYPE: navy / gold / cream; Playfair Display, Source Serif, Courier Prime
+   LAYOUT: masthead, lead story + seat chart, tile grid; In Depth as columned inside pages */
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e1,#0e1a2e);--paper:light-dark(#fbf7ec,#13223a);--ink:light-dark(#14213d,#f1e9d6);--mute:light-dark(#4c566b,#b9b2a0);--navy:light-dark(#14213d,#e8d9a8);--gold:light-dark(#a9822a,#d8b45a);--rule:light-dark(#14213d,#d8c99c);--hair:light-dark(#cbbf9f,#33476a);--rep:light-dark(#b9b2a0,#4a5a77)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;text-wrap:balance;line-height:1.08}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.mono{font-family:"Courier Prime",monospace}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:4px double var(--rule);padding:22px 0 10px;text-align:center}
+.mast .ear{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:8px}
+.mast h1{font-size:clamp(34px,6.5vw,66px);font-weight:900;letter-spacing:-.5px;margin:12px 0 4px}
+.mast .sub{font-style:italic;font-family:"Playfair Display",serif;color:var(--mute);font-size:16px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs .wrap{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding-block:8px}
+.tab{background:none;border:1px solid transparent;min-height:44px;padding:8px 20px;cursor:pointer;font-family:"Playfair Display",serif;font-size:17px;font-weight:700;border-radius:2px}
+.tab[aria-selected=true]{background:var(--navy);color:var(--bg)}
+.tab:not([aria-selected=true]):hover{border-color:var(--gold)}
+</style>
+<header class="mast wrap">
+  <div class="ear mono"><span>Current Events · BOLLI</span><span>Tuesday, December 8, 2026</span><span>Senate Edition</span></div>
+  <h1>The Populist Senate</h1>
+  <div class="sub">Chuck Schumer's last-term plan for a 56-seat Democratic majority</div>
+  <div style="margin-top:8px;font-size:14px"><a href="https://wapo.st/3Xsg7wP" style="color:var(--gold);font-weight:600" target="_blank" rel="noopener">Read the original article in The Washington Post →</a></div>
+</header>
+<nav class="tabs" aria-label="Views"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" id="t-glance" aria-selected="true" data-v="glance">At a Glance</button>
+  <button class="tab" role="tab" id="t-depth" aria-selected="false" data-v="depth">In Depth</button>
+</div></nav>
+
+<style>
+.view[hidden]{display:none}
+.lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:28px 0 24px;border-bottom:2px solid var(--rule)}
+.kick{font-family:"Courier Prime",monospace;font-size:13px;color:var(--gold);font-weight:700}
+.lead h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;margin:6px 0 12px}
+.lead p{margin:0 0 12px}
+.pull{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;line-height:1.3;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:14px 0}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;justify-content:center;font-size:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.cap{text-align:center;font-size:13px;color:var(--mute);font-style:italic;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--hair)}
+.tile{background:none;border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);text-align:left;padding:18px 18px 20px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:44px;transition:background .2s}
+.tile:hover{background:var(--paper)}
+.tile h3{font-size:21px;font-weight:700}
+.tile p{margin:0;font-size:15px;color:var(--mute);line-height:1.45}
+.tile .more{margin-top:auto;font-family:"Courier Prime",monospace;font-size:13px;color:var(--gold);font-weight:700}
+.credit{font-size:13px;color:var(--mute);padding:18px 0 40px;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.lead{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="view wrap" id="v-glance" role="tabpanel" aria-labelledby="t-glance">
+  <div class="lead">
+    <div>
+      <div class="kick">LEAD STORY</div>
+      <h2>Schumer pledges "economic populism with a middle-American flavor"</h2>
+      <p>In an interview in his Capitol office, the incoming majority leader laid out a burst of votes for the first 100 days, shaped by a large freshman class, many of whom won in red states.</p>
+      <p>He expects some bills to stall under the filibuster or a Trump veto, and calls them "down payments": proof to voters that the majority is on their side, and groundwork for 2028.</p>
+      <div class="pull">"We're going to fight away, with them or without them."</div>
+      <p style="font-size:15px;color:var(--mute)">Tap any story below for a summary, then follow it to the full In Depth page. A special report on six 2026 winners and the 2028 electoral map follows the main stories.</p>
+    </div>
+    <div>
+      <div class="fig" id="seats" role="img" aria-label="Senate seat chart: 56 of 100 seats in the Democratic caucus"><svg></svg></div>
+      <div class="legend"><span><i style="background:var(--navy)"></i>Democratic majority · 56</span><span><i style="background:var(--rep)"></i>All others · 44</span></div>
+      <div class="cap">60 seats ends most filibusters — the number Schumer is aiming for in 2028.</div>
+    </div>
+  </div>
+  <div class="grid" id="tiles"></div>
+  <section id="glance-six" style="padding:26px 0 6px;border-bottom:2px solid var(--rule)"></section>
+  <div class="credit">Based on Liz Goodwin's interview reporting, <i>The Washington Post</i>, Dec. 7, 2026. Summaries paraphrased for discussion.</div>
+</section>
+
+<style>
+.dnav{display:flex;gap:8px 18px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.dnav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);white-space:nowrap}
+.art{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:30px 0;border-bottom:1px solid var(--hair)}
+.art aside{border-top:3px solid var(--navy);padding-top:10px}
+.art aside .big{font-family:"Playfair Display",serif;font-size:44px;font-weight:900;line-height:1;color:var(--gold)}
+.art aside .lbl{font-size:14px;color:var(--mute)}
+.art h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;margin:4px 0 14px}
+.cols{column-count:2;column-gap:32px;column-rule:1px solid var(--hair)}
+.cols p{margin:0 0 12px}
+.cols p:first-child::first-letter{font-family:"Playfair Display",serif;float:left;font-size:58px;line-height:.85;padding:4px 8px 0 0;color:var(--navy);font-weight:900}
+.cols ul{margin:0 0 12px;padding-left:20px}.cols li{margin-bottom:6px;break-inside:avoid}
+.q{margin-top:14px;padding:12px 16px;background:var(--paper);border-left:3px solid var(--gold);font-size:15px}
+.q b{font-family:"Courier Prime",monospace;color:var(--gold)}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:16px 0 4px;border-top:2px solid var(--navy)}
+.tl div{padding:10px 10px 0 0;font-size:14px;line-height:1.35}
+.tl b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:var(--gold)}
+table{border-collapse:collapse;width:100%;margin:18px 0 8px;font-size:15px;line-height:1.4}
+th{font-family:"Playfair Display",serif;text-align:left;border-bottom:2px solid var(--navy);padding:8px 10px 6px;vertical-align:bottom}
+td{border-bottom:1px solid var(--hair);padding:10px;vertical-align:top}
+td b{font-family:"Playfair Display",serif;font-size:17px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{border-top:2px solid var(--navy);border-bottom:0;font-weight:600}
+.tt{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;margin-top:22px}
+.evbar{display:flex;height:34px;margin:14px 0 4px;position:relative;border:1px solid var(--rule)}
+.evbar span{display:flex;align-items:center;padding-left:8px;font-size:13px;color:var(--paper);white-space:nowrap;overflow:hidden}
+.evbar .mark{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--ink)}
+.evk{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);gap:8px;flex-wrap:wrap}
+.src{font-size:13px;color:var(--mute);margin-top:12px}.src a{color:var(--mute)}
+.tile.wide{grid-column:1/-1;background:var(--paper);border-top:3px solid var(--navy)}
+.tile.wide h3{font-size:clamp(24px,3vw,30px)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
+.top{font-family:"Courier Prime",monospace;font-size:13px;color:var(--gold);background:none;border:0;cursor:pointer;padding:10px 0;min-height:44px;margin-top:6px}
+@media(max-width:800px){.art{grid-template-columns:minmax(0,1fr)}.cols{column-count:1}.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view wrap" id="v-depth" role="tabpanel" aria-labelledby="t-depth" hidden>
+  <div class="dnav scroll" id="dnav"></div>
+  <div id="arts"></div>
+  <div class="credit">Based on Liz Goodwin's interview reporting, <i>The Washington Post</i>, Dec. 7, 2026. Summaries paraphrased for discussion.</div>
+</section>
+</main>
+
+<style>
+dialog{border:0;padding:0;max-width:min(560px,92vw);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);border-top:6px solid var(--navy)}
+dialog::backdrop{background:rgba(10,18,32,.55)}
+.dl{padding:24px 26px 22px}
+.dl h3{font-size:28px;font-weight:900;margin:4px 0 12px}
+.dl ul{padding-left:20px;margin:0 0 16px}.dl li{margin-bottom:6px}
+.dl .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:14px}
+.btn{min-height:44px;padding:8px 18px;border:1px solid var(--navy);background:none;cursor:pointer;font-family:"Playfair Display",serif;font-weight:700;font-size:16px}
+.btn.pri{background:var(--navy);color:var(--paper)}
+</style>
+<dialog id="pop" aria-labelledby="pop-h"><div class="dl">
+  <div class="kick" id="pop-k"></div>
+  <h3 id="pop-h"></h3>
+  <ul id="pop-l"></ul>
+  <div class="row"><button class="btn" id="pop-x">Close</button><button class="btn pri" id="pop-go">Read in depth →</button></div>
+</div></dialog>
+
+<script>
+{
+const S=[
+{id:"first-100",k:"THE FIRST 100 DAYS",t:"Six bills out of the gate",g:"Stock-trading ban, health cuts reversed, tariffs repealed, war funding cut.",big:"6",lbl:"priorities named for the opening sprint",
+pts:["Ban stock trading by government officials","Reverse Medicaid cuts and restore enhanced ACA subsidies","Repeal President Trump's tariffs","Try to cut funding for the war with Iran","Push to raise the minimum wage","Possibly pass protections for Dreamers"],
+body:`<p>Schumer wants the Senate voting early and often. The opening list leans on cost-of-living and accountability themes the freshman class campaigned on: barring officials from trading stocks, undoing cuts to Medicaid and to the enhanced Affordable Care Act subsidies, and repealing the administration's tariffs.</p><p>He also pledged to do everything he can to choke off money for the war with Iran, to press for a higher minimum wage, and, if possible, to move a bill protecting immigrants brought to the U.S. as children.</p><p>He was frank that Republican support is uncertain on all of it — the point is to fight either way.</p>`,
+q:"Which of these six could plausibly draw 60 votes — and which are designed mainly to put Republicans on record?"},
+{id:"beyond",k:"AFTER DAY 100",t:"Food giants, AI and kids' coverage",g:"Antitrust for agriculture, AI guardrails, and two Medicare/Medicaid expansions.",big:"4",lbl:"longer-range proposals",
+pts:["Break up food-industry firms he calls monopolies hurting farmers","Set guardrails for the AI industry","Sanders plan: add vision, dental and hearing to Medicare","Andy Kim plan: auto-enroll children in Medicaid, covered to age 26"],
+body:`<p>A second wave follows the 100-day sprint. Schumer described food-industry consolidation as squeezing farmers and wants to break up the biggest players — a pitch aimed squarely at rural voters.</p><p>He also wants guardrails on artificial intelligence, and he talked up two health proposals: Bernie Sanders's expansion of Medicare to cover vision, dental and hearing, and Andy Kim's plan to enroll children in Medicaid automatically and keep them covered until 26.</p><p>He conceded the full list won't pass in two years; the goal is to show voters which side the party is on.</p>`,
+q:"Breaking up food companies and regulating AI both cut across party lines. Is this where bipartisan deals are most likely?"},
+{id:"split",k:"THE CAUCUS",t:"Holding the left and the red states together",g:"Medicare-for-all progressives versus cautious freshmen from Kansas, Mississippi and South Carolina.",big:"3",lbl:"red states sending new Democratic senators",
+pts:["Progressives like Sen.-elect Abdul El-Sayed (Mich.) want Medicare-for-all and structural Senate changes","New senators from Kansas, Mississippi and South Carolina face warier voters","Schumer drew grassroots fury last year over avoiding a shutdown fight","He beat back a leadership challenge from Chris Van Hollen this month"],
+body:`<p>The freshman class is not of one mind. On one flank are progressives such as Michigan's Abdul El-Sayed, who want Medicare-for-all and sweeping changes to how the Senate works. On the other are newcomers from Kansas, Mississippi and South Carolina whose voters are more cautious.</p><p>Schumer has long stood near the party's center, and he paid for it last year when he chose not to fight a government shutdown and the grassroots revolted. Still, he turned back a leadership challenge from the left by Maryland's Chris Van Hollen this month.</p><p>His method now: one-on-one meetings asking each senator-elect what the agenda should be, and threading the needle between the two wings.</p>`,
+q:"Can one agenda satisfy both El-Sayed's Michigan and a Democrat's Mississippi? What gives first?"},
+{id:"trump",k:"THE WHITE HOUSE",t:"\"I don't trust the guy\"",g:"Trump calls about working together; Schumer remembers 2018.",big:"2018",lbl:"the Dreamers deal Trump reversed within hours",
+pts:["Trump phoned saying he wants to work together, including on immigration","Schumer recalls Trump agreeing to a wall-for-Dreamers trade in 2018, then backing out hours later","He told Trump to rein in ICE and treat immigrants better if he wants reform","Preliminary talks are under way with some Republican senators"],
+body:`<p>The president has reached out. In a call last week he said he wanted to work together and showed interest in immigration changes. Schumer is unmoved: he vividly remembers Trump agreeing in 2018 to trade a border wall for Dreamer protections, then walking away hours later.</p><p>On that call, Schumer said, he told the president to rein in Immigration and Customs Enforcement and to treat immigrants better if he wants an immigration deal.</p><p>Shut out by the White House while in the minority, Schumer isn't counting on Trump to sign anything. He does report early talks with some GOP senators, hoping the election drubbing changes a few minds.</p>`,
+q:"After a 'shellacking,' do rank-and-file Republicans have more reason to cooperate with Democrats — or less?"},
+{id:"filibuster",k:"THE RULES",t:"The filibuster question he won't answer",g:"Progressives want it gone; Schumer declines to say.",big:"60",lbl:"votes needed to advance most bills",
+pts:["Schumer would not say whether he backs changing the 60-vote rule","Progressives want to pass an agenda without GOP votes","Defenders warn a future GOP majority would use the same power","With a Republican president holding the veto, the change matters less now"],
+body:`<p>Asked about the 60-vote threshold, Schumer stayed silent on his position. The rule means most bills need bipartisan support to advance over the next two years.</p><p>Progressives want it changed so a bolder agenda can pass on Democratic votes alone. Supporters of the filibuster warn that scrapping it would hand Republicans the same tool when they next win the chamber.</p><p>There is also a practical point: with a Republican in the White House wielding a veto, abolishing the filibuster buys Democrats less than it would later.</p>`,
+q:"Is it smarter to keep the filibuster until 2029 — or is waiting a mistake if 2028 goes badly?"},
+{id:"path-60",k:"THE ROAD TO 2028",t:"Chasing a 60-seat majority",g:"He sees today as 2006 again — the launch pad for a supermajority.",big:"60",lbl:"seats targeted for 2028",
+pts:["After 2006, Democrats built toward 60 seats in 2009","That supermajority made the Affordable Care Act possible","Red-state freshmen can help recruit candidates and lift the party's image","Near-term bills are \"down payments\" with voters"],
+tl:[["2006","Midterm wins; Schumer is No. 3 in the minority"],["2009","60-seat majority"],["2010","Affordable Care Act becomes law"],["2026","56-seat majority won"],["2028","Target: 60 seats + White House"]],
+body:`<p>Schumer is thinking about legacy. He compares this moment to the aftermath of the 2006 midterms, when as the No. 3 Democrat he helped lay the groundwork for a 60-seat majority in 2009 — the supermajority that passed the Affordable Care Act.</p><p>He sees a similar path to 60 in 2028, partly because the new red-state senators can help spot strong recruits and soften voters' views of Democrats back home.</p><p>That is the purpose of the near-term bills: show voters the majority is working for them, even when the bills die.</p>`,
+q:"Is the 2006–2009 comparison apt, or are today's Senate maps much harder for Democrats?"},
+{id:"wish-list",k:"IF THE WHITE HOUSE FLIPS",t:"A 2029 wish list on the shelf",g:"Tax overhaul, Citizens United, voting rights, nonpartisan maps.",big:"2029",lbl:"when the shelved bills would be ready",
+pts:["Overhaul a tax code he says favors capital over labor","Counter the Citizens United decision on political spending","Shore up the Civil Rights Act's voting protections","Require nonpartisan redistricting"],
+body:`<p>Schumer is drafting a second tier of legislation to be ready for a Democratic president in 2029, if the party holds the Senate at 60 and wins the White House.</p><p>On taxes, he argues the code rewards capital over labor and worsens income distribution. On democracy, he wants to blunt Citizens United, which opened the door to unlimited independent corporate political spending; restore voting protections the Supreme Court has worn down; and mandate nonpartisan redistricting.</p>`,
+q:"Which of these would most change how elections work — and which is most vulnerable to court challenge?"},
+{id:"legacy",k:"THE LAST TERM",t:"Leaving \"on my own terms\"",g:"At 76, retiring in 2028; staying out of succession fights; praise for AOC.",big:"76",lbl:"Schumer's age; he won't seek a sixth term",
+pts:["Announced he will not seek a sixth term in 2028","Says he feels vindicated by the Democratic wins","Not weighing in on who succeeds him in New York or as leader","Praised Rep. Alexandria Ocasio-Cortez, a past critic weighing a run for his seat"],
+body:`<p>Freshly announced as retiring rather than running for a sixth term, the 76-year-old leader sounded upbeat and said the election left him feeling vindicated. He described his job now as passing the baton and keeping the Senate productive.</p><p>He is staying out of the races to succeed him, both in New York and as Democratic leader, saying there is a great deal of talent and he wants to watch how people perform.</p><p>He was warm toward Alexandria Ocasio-Cortez, who has criticized him from the left and is weighing a run for his seat. She issued a generous statement on his retirement; he called to thank her, and praised her for working to actually pass legislation.</p>`,
+q:"What does Schumer's warmth toward Ocasio-Cortez signal about where the party is heading?"},
+{id:"six-populists",wide:true,k:"SPECIAL REPORT · BEYOND THE ARTICLE",t:"Six winners, six kinds of populism",g:"Ossoff, Shapiro, Colom, Talarico, Cooper and Andrews all won in states Trump carried in 2024. Together those states hold 106 electoral votes.",big:"106",lbl:"electoral votes in the six states for 2028",
+pts:["Ossoff (Ga.): pressed his opponent on prices, tariffs and the Iran war","Shapiro (Pa.): \"Get stuff done\" — results as the message","Colom (Miss.): grocery-aisle populism — \"pick another senator\"","Talarico (Tex.): faith-based, \"top versus bottom,\" anti-billionaire","Cooper (N.C.): \"Make Stuff Cost Less\" — steady ex-governor","Andrews (S.C.): pediatrician vs. billionaires and Washington insiders","Their six states: 106 electoral votes, all won by Trump in 2024"],
+body:`<p>Schumer's "middle-American flavor" has faces. In November, six Democrats won statewide in states Trump carried in 2024 — four of them in Senate seats Republicans had held for decades. They share a focus on prices and on a system they say is rigged, but each gives populism a different accent.</p><p>Shapiro and Cooper sell competence: former or sitting governors who point to things built and costs cut. Talarico and Andrews sell moral outrage at concentrated wealth, one through scripture, one through a doctor's eye for families. Ossoff and Colom made the fight personal and concrete, pinning their opponents to Trump's tariffs, the war and the price of beef.</p><p>The 2028 question is whether those Senate and governor wins carry over to a presidential race. A Democrat who won all six states would add 106 electoral votes to the 226 Kamala Harris carried in 2024 — 332, well past the 270 needed.</p>`,
+extra:`<div class="tt">How they ran</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Winner</th><th>2026 result</th><th>Populist style</th><th>Signature message</th></tr></thead><tbody>
+<tr><td><b>Jon Ossoff</b><br>Senator, Georgia</td><td>Reelected over Rep. Mike Collins by roughly 750,000 votes (unofficial)</td><td>The prosecutor: oversight, anti-corruption, relentless fundraising</td><td>Lower costs, protect health coverage; made Collins defend tariffs and the Iran war</td></tr>
+<tr><td><b>Josh Shapiro</b><br>Governor, Pennsylvania</td><td>Reelected over Stacy Garrity; Democrats also flipped the state Senate for a trifecta</td><td>The builder: competence as populism, bipartisan deal-making</td><td>"Get stuff done" — the 12-day I-95 rebuild, union jobs, free school breakfast, state jobs for non-college workers</td></tr>
+<tr><td><b>Scott Colom</b><br>Senator-elect, Mississippi</td><td>Unseated Sen. Cindy Hyde-Smith by 4,669 votes; first Black senator from the state since Reconstruction</td><td>The kitchen-table challenger: grocery prices, rural economy, Black voter turnout</td><td>Answered Hyde-Smith's "other proteins" remark on beef with "pick another senator"</td></tr>
+<tr><td><b>James Talarico</b><br>Senator-elect, Texas</td><td>Beat Ken Paxton; first Democratic statewide win in Texas in more than 30 years</td><td>The preacher-teacher: progressive Christian, podcast and social-video savvy</td><td>"Top versus bottom," not left versus right; minimum wage, overtime, ban super PACs and congressional stock trading</td></tr>
+<tr><td><b>Roy Cooper</b><br>Senator-elect, North Carolina</td><td>Won the open Tillis seat over Michael Whatley; first N.C. Democrat elected to the Senate since 2008</td><td>The steady hand: two-term governor, broad cost-of-living message</td><td>"Make Stuff Cost Less"; blamed tariffs and health cuts for rising costs; pledged to work to end the Iran war</td></tr>
+<tr><td><b>Annie Andrews</b><br>Senator-elect, South Carolina</td><td>Beat interim Sen. Darline Graham; first S.C. Democrat in the Senate in 28 years and first woman elected</td><td>The outsider doctor: pediatrician taking on billionaires and Washington insiders</td><td>Tied her opponent's Trump alliance to rising costs; "we will not bow down"</td></tr>
+</tbody></table></div>
+<div class="tt">If all six states went Democratic in 2028</div>
+<div class="scroll"><table class="stack"><thead><tr><th>State</th><th>2026 winner</th><th>2024 presidential winner</th><th class="num">Electoral votes</th></tr></thead><tbody>
+<tr><td>Texas</td><td>Talarico</td><td>Trump</td><td class="num">40</td></tr>
+<tr><td>Pennsylvania</td><td>Shapiro</td><td>Trump</td><td class="num">19</td></tr>
+<tr><td>Georgia</td><td>Ossoff</td><td>Trump</td><td class="num">16</td></tr>
+<tr><td>North Carolina</td><td>Cooper</td><td>Trump</td><td class="num">16</td></tr>
+<tr><td>South Carolina</td><td>Andrews</td><td>Trump</td><td class="num">9</td></tr>
+<tr><td>Mississippi</td><td>Colom</td><td>Trump</td><td class="num">6</td></tr>
+</tbody><tfoot><tr><td>Total, six states</td><td></td><td></td><td class="num">106</td></tr><tr><td>Plus Harris 2024 states</td><td></td><td></td><td class="num">226</td></tr><tr><td>Hypothetical Democratic total</td><td></td><td>270 needed</td><td class="num">332</td></tr></tfoot></table></div>
+<div class="evbar" role="img" aria-label="226 Harris electoral votes plus 106 from the six states equals 332 of 538, past the 270 mark"><span style="width:${226/538*100}%;background:var(--navy)">Harris 2024 · 226</span><span style="width:${106/538*100}%;background:var(--gold)">Six states · 106</span><i class="mark" style="left:${270/538*100}%"></i></div>
+<div class="evk"><span>0</span><span>270 to win ▲</span><span>538</span></div>
+<p class="src">Electoral votes reflect the 2020-census apportionment, which applies through the 2028 election. This is an arithmetic exercise, not a forecast. Winning a Senate or governor's race does not mean a state will vote the same way for president. Sources: AP, NPR, Texas Tribune, Philadelphia Inquirer, Mississippi Today, SC Daily Gazette, WUNC/NC Newsline.</p>`,
+q:"Is there one Democratic populism here, or six? Which style would travel best to a national ticket in 2028?"}
+];
+
+const $=s=>document.querySelector(s);
+$("#tiles").innerHTML=S.map((s,i)=>s.wide?"":`<button class="tile${s.wide?' wide':''}" data-i="${i}"><span class="kick">${s.k}</span><h3>${s.t}</h3><p>${s.g}</p><span class="more">Open summary →</span></button>`).join('');
+$("#dnav").innerHTML=S.map(s=>`<a href="#${s.id}">${s.t.replace(/"/g,'')}</a>`).join('');
+$("#arts").innerHTML=S.map(s=>`<article class="art" id="${s.id}"><aside><div class="big">${s.big}</div><div class="lbl">${s.lbl}</div></aside><div><div class="kick">${s.k}</div><h2>${s.t}</h2>${s.tl?`<div class="tl">${s.tl.map(([y,d])=>`<div><b>${y}</b>${d}</div>`).join('')}</div>`:''}<div class="cols">${s.body}</div>${s.extra||''}<div class="q"><b>FOR DISCUSSION</b> — ${s.q}</div><button class="top" data-top>↑ Back to At a Glance</button></div></article>`).join('');
+
+const six=S.find(s=>s.wide);
+$("#glance-six").innerHTML=`<div class="kick">${six.k}</div><h2 style="font-size:clamp(26px,3.4vw,36px);font-weight:900;margin:4px 0 6px">${six.t}</h2><p style="margin:0;color:var(--mute)">${six.g}</p>${six.extra}<button class="top" id="six-go">Read the full special report →</button>`;
+$("#six-go").addEventListener('click',()=>{show('depth',six.id);history.replaceState(null,'','#'+six.id);});
+for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+const tabs=[...document.querySelectorAll('.tab')];
+function show(v,anchor){
+  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+  $("#v-glance").hidden=v!=="glance";$("#v-depth").hidden=v!=="depth";
+  if(anchor){const el=document.getElementById(anchor);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth'}));}
+  else window.scrollTo({top:0});
+  if(v==="glance"){drawSeats();}
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.v);history.replaceState(null,'',t.dataset.v==='depth'?'#in-depth':' ');}));
+$("#arts").addEventListener('click',e=>{if(e.target.closest('[data-top]')){show('glance');history.replaceState(null,'',' ');}});
+$("#dnav").addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();const id=a.getAttribute('href').slice(1);show('depth',id);history.replaceState(null,'','#'+id);}});
+
+const pop=$("#pop");let cur=null;
+$("#tiles").addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;cur=S[+b.dataset.i];
+  $("#pop-k").textContent=cur.k;$("#pop-h").textContent=cur.t;$("#pop-l").innerHTML=cur.pts.map(p=>`<li>${p}</li>`).join('');
+  if(pop.showModal)pop.showModal();else pop.setAttribute('open','');});
+$("#pop-x").addEventListener('click',()=>pop.close());
+pop.addEventListener('click',e=>{if(e.target===pop)pop.close();});
+$("#pop-go").addEventListener('click',()=>{pop.close();show('depth',cur.id);history.replaceState(null,'','#'+cur.id);});
+
+const box=$("#seats"),svg=box.querySelector('svg');
+function drawSeats(){
+  const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  const cx=W/2,cy=H-40,R=Math.min(W/2-12,H-60),rows=5,seats=[];
+  const per=[];let tot=0;for(let r=0;r<rows;r++){const rr=R*(0.45+0.55*r/(rows-1));per.push(rr);tot+=rr;}
+  let left=100;per.forEach((rr,r)=>{const n=r===rows-1?left:Math.round(100*rr/tot);left-=n;
+    for(let i=0;i<n;i++){const a=Math.PI-(Math.PI*(i+.5)/n);seats.push({a,x:cx+rr*Math.cos(a),y:cy-rr*Math.sin(a)});}});
+  seats.sort((p,q)=>q.a-p.a);
+  const rad=Math.max(4,Math.min(11,R/26));
+  svg.innerHTML=seats.map((s,i)=>`<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${rad}" fill="var(${i<56?'--navy':'--rep'})"/>`).join('')
+   +`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="${Math.max(30,R/3.4)}" fill="var(--ink)">56</text>`
+   +`<text x="${cx}" y="${cy+22}" text-anchor="middle" font-family="Courier Prime,monospace" font-size="13" fill="var(--mute)">of 100 seats</text>`;
+}
+const ro=new ResizeObserver(drawSeats);ro.observe(box);
+
+function route(){const h=location.hash.slice(1);if(!h)return show('glance');if(h==='in-depth')return show('depth');if(S.some(s=>s.id===h))return show('depth',h);show('glance');}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+<!-- VIZ-TRACKING:START -->
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyCgndleqbDkjn1CWYFXflq0fegQRHkHE1S7gmlvnny8lA_rGsWZEqtz4shNoJ1ZanI6A/exec';
+  if (location.protocol === 'file:') return;
+  function send(where) {
+    try {
+      fetch(ENDPOINT, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        body: new URLSearchParams({ viz: document.title || location.pathname, location: where })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function fallback() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown'; } catch (e) { return 'Unknown'; }
+  }
+  fetch('https://ipapi.co/json/')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var place = [d.city, d.region, d.country_name].filter(Boolean).join(', ');
+      send(place || fallback());
+    })
+    .catch(function () { send(fallback()); });
+})();
+</script>
+<!-- VIZ-TRACKING:END -->
+</body>
+</html>
