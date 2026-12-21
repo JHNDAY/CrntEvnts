@@ -51,8 +51,13 @@ a{color:var(--ink)}
 .flash{animation:flash 2s}@keyframes flash{0%,60%{box-shadow:-6px 0 0 var(--gold)}100%{box-shadow:none}}
 .modal{position:fixed;inset:0;background:rgba(20,33,61,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .modal.open{display:flex}
-.sheet{background:var(--paper);max-width:620px;width:100%;border-top:5px solid var(--gold);padding:24px 26px;position:relative;max-height:85vh;overflow:auto}
-.x{position:absolute;top:8px;right:12px;font-size:1.8rem;background:none;border:0;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
+.sheet{background:var(--paper);width:min(620px,94vw);height:auto;max-height:85vh;min-width:300px;min-height:220px;border-top:5px solid var(--gold);position:relative;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.sheet.moved{position:fixed;margin:0;max-height:none}
+.handle{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper2);border-bottom:1px solid var(--gold);padding:4px 6px 4px 14px;cursor:move;touch-action:none;user-select:none;min-height:48px}
+.handle span{font:700 .75rem 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.sheetbody{padding:18px 26px 30px;overflow:auto;flex:1}
+.x{font-size:1.8rem;background:none;border:0;cursor:pointer;color:var(--ink);min-width:44px;min-height:44px}
+.grip{position:absolute;right:0;bottom:0;width:30px;height:30px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 45%,var(--gold2) 45%,var(--gold2) 52%,transparent 52%,transparent 64%,var(--gold2) 64%,var(--gold2) 71%,transparent 71%,transparent 83%,var(--gold2) 83%)}
 .fig{font:900 1.5rem 'Playfair Display',serif;color:var(--gold2);margin:.2em 0}
 footer{margin-top:30px;border-top:4px double var(--gold);padding-top:10px;text-align:center}
 .shrink{margin:22px auto 0;max-width:760px;text-align:center}
@@ -64,6 +69,12 @@ footer{margin-top:30px;border-top:4px double var(--gold);padding-top:10px;text-a
 #djtHair{height:100%;width:100%;object-fit:contain;bottom:0;opacity:0}
 .shrinkbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+.backpill{position:fixed;right:18px;bottom:18px;z-index:9;min-height:44px;font:700 .85rem 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;background:var(--gold2);color:var(--paper);border:0;padding:10px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cardbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cardbtns .discbtn{margin-top:0}
+.discbtn{border-radius:999px;background:var(--paper);color:var(--gold2);border:2px solid var(--gold2);margin-top:4px}
+.discbtn:hover{background:var(--gold2);color:var(--paper)}
+.disc li{margin-bottom:.8em}
 [hidden]{display:none!important}
 @media(max-width:700px){.depth{columns:1}}
 </style></head><body><div class="wrap">
@@ -176,10 +187,14 @@ footer{margin-top:30px;border-top:4px double var(--gold);padding-top:10px;text-a
 </main>
 <footer class="dateline">Summary and paraphrase prepared for the BOLLI Current Events Discussion Group · Original reporting: The Washington Post, Dec. 19, 2026</footer>
 </div>
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet">
-  <button class="x" aria-label="Close">×</button>
+<button class="backpill" id="backpill" hidden>↑ Back to At a Glance</button>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet">
+  <div class="handle" id="handle" title="Drag to move"><span>⠿ Drag to move · corner to resize</span><button class="x" aria-label="Close">×</button></div>
+  <div class="sheetbody">
   <div class="kicker" id="mk"></div><h2 id="mh" style="font-family:'Playfair Display',serif"></h2>
   <div id="mb"></div><p><button class="btn" id="go">Read in In Depth →</button></p>
+  </div>
+  <div class="grip" id="grip" title="Drag to resize" aria-hidden="true"></div>
 </div></div>
 <script>
 const STORIES=[
@@ -213,16 +228,38 @@ const STORIES=[
 ];
 const g=document.getElementById('glance'),m=document.getElementById('modal'),mk=document.getElementById('mk'),mh=document.getElementById('mh'),mb=document.getElementById('mb'),go=document.getElementById('go');let cur=null,lastBtn=null;
 STORIES.forEach(s=>{const c=document.createElement('article');c.className='card';
- c.innerHTML=`<div class="kicker">${s.kicker}</div><h3>${s.head}</h3><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul><button class="btn">Details ▸</button>`;
- const b=c.querySelector('.btn');b.onclick=()=>openM(s,b);c.querySelector('h3').onclick=()=>openM(s,b);g.appendChild(c)});
+ c.innerHTML=`<div class="kicker">${s.kicker}</div><h3>${s.head}</h3><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul><div class="cardbtns"><button class="btn">Details ▸</button><button class="btn discbtn">Discussion points ▸</button></div>`;
+ const b=c.querySelector('.btn');b.onclick=()=>openM(s,b);const d=c.querySelector('.discbtn');d.onclick=()=>openDisc(s.id,d,s.head);c.querySelector('h3').onclick=()=>openM(s,b);g.appendChild(c)});
 function show(v){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===v));
  g.hidden=v!=='glance';document.getElementById('depth').hidden=v!=='depth'}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.view));
-function openM(s,b){cur=s;lastBtn=b;mk.textContent=s.kicker;mh.textContent=s.head;mb.innerHTML=s.detail;m.classList.add('open');m.querySelector('.x').focus()}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{endPill();show(t.dataset.view)});
+let fromPill=false,savedY=0,pillFrom=null;const bp=document.getElementById('backpill');
+function endPill(){fromPill=false;bp.hidden=true}
+function backToGlance(){endPill();show('glance');window.scrollTo({top:savedY,left:0,behavior:'instant'});if(pillFrom)pillFrom.focus({preventScroll:true})}
+bp.onclick=backToGlance;
+function openDisc(id,b,title){lastBtn=b;go.parentNode.hidden=true;mk.textContent='Discussion Points';mh.textContent=title;
+ mb.innerHTML='<ol class="disc">'+DISCUSS[id].map(q=>'<li>'+q+'</li>').join('')+'</ol>';resetSheet();m.classList.add('open');m.querySelector('.x').focus()}
+const DISCUSS={"s1": ["Is it normal for a second-term president's influence to fade at the midpoint, or does this moment look different from past presidents?", "Aides leaving and leaders \"thinking past\" a president: is that a sign of weakness, or just the ordinary rhythm of a term-limited presidency?", "Democrats are planning several investigations. Where is the line between legitimate oversight and political payback, and who should decide?"], "s2": ["Marc Short says Trump led Republicans largely through primary threats. How much does that power depend on his not being on the ballot again?", "Is \"lame duck\" a fair label at the two-year mark, with more than two years still to go?", "What did voters seem to be saying in November, and how might each party read the same results differently?"], "s3": ["Why might Republicans who usually side with Trump break with him on this bill in particular?", "Trump says the bill is fatally flawed; lawmakers in both parties say records are still missing. How should Congress weigh transparency against concerns about how a law is written?", "A Congress controlled by the president's own party last overrode his veto more than 46 years ago. Does this signal a lasting shift, or a one-issue exception?"], "s4": ["Is tough questioning of a Cabinet secretary by the president's own party a healthy check, or a sign of disarray?", "Senator Coons says Republicans showed independence in private before showing it in public. What makes lawmakers willing to speak out?", "How should the government balance close ties with a major U.S. company like Nvidia against concerns about advanced chips reaching China?"], "s5": ["Should a Senate controlled by the other party give a president's nominees the benefit of the doubt?", "The White House points to overall confirmation numbers; critics point to high-profile failures. Which matters more for judging a president's clout?", "What happens to agencies like the FDA when top posts sit empty or stay in acting hands for long periods?"], "s6": ["Why might foreign leaders choose to work around a U.S. president in his final two years instead of waiting him out?", "What does the Canada–Mexico–Brazil trade pact tell us about how other countries are responding to U.S. tariffs?", "Does hosting a summit like the G-20 at a president's own resorts matter, and how would we judge it if a president of the other party did the same?"], "s7": ["The White House lists a permitting law, a farm bill and trade deals. Which of these achievements are likely to matter most to ordinary Americans?", "A White House official says there's no rival power center in the GOP. Is that a sign of strength, or a problem for the party after Trump?", "Does making a longtime loyalist like Stephen Miller chief of staff point toward doubling down or toward governing differently?"], "s8": ["57% of Republican-leaning voters still want leaders to follow Trump, down from 72%. Is the bigger story the majority or the drop?", "With approval at 33%, how much should lawmakers in each party let national polls shape their votes?", "What could cause these numbers to change, in either direction, over the next two years?"], "s9": ["Historian Sean Wilentz notes that Truman and Clinton adjusted after midterm losses. What would adjusting look like for Trump, and is it likely?", "How much can a president get done through executive action when Congress and the courts push back?", "Why might a president hold off on naming a preferred successor, and what does that mean for the 2028 field?"]};
+Object.keys(DISCUSS).forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const b=document.createElement('button');b.className='btn discbtn';b.textContent='Discussion points ▸';
+ b.onclick=()=>openDisc(id,b,sec.querySelector('h2').textContent);
+ sec.appendChild(b)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&fromPill&&!m.classList.contains('open')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();backToGlance()}});
+function openM(s,b){cur=s;lastBtn=b;go.parentNode.hidden=false;mk.textContent=s.kicker;mh.textContent=s.head;mb.innerHTML=s.detail;resetSheet();m.classList.add('open');m.querySelector('.x').focus()}
 function closeM(){if(!m.classList.contains('open'))return;m.classList.remove('open');lastBtn&&lastBtn.focus()}
-m.querySelector('.x').onclick=closeM;m.onclick=e=>{if(e.target===m)closeM()};
+m.querySelector('.x').onclick=closeM;let dragged=false;m.onclick=e=>{if(dragged){dragged=false;return}if(e.target===m)closeM()};
+const sh=document.getElementById('sheet'),hd=document.getElementById('handle'),gr=document.getElementById('grip');
+function resetSheet(){sh.classList.remove('moved');sh.style.left=sh.style.top=sh.style.width=sh.style.height=''}
+function pin(){if(sh.classList.contains('moved'))return;const r=sh.getBoundingClientRect();sh.classList.add('moved');sh.style.left=r.left+'px';sh.style.top=r.top+'px';sh.style.width=r.width+'px';sh.style.height=r.height+'px'}
+function drag(el,onMove){el.addEventListener('pointerdown',e=>{if(e.target.closest('.x'))return;e.preventDefault();pin();dragged=false;
+ const r=sh.getBoundingClientRect(),x0=e.clientX,y0=e.clientY;el.setPointerCapture(e.pointerId);
+ const mv=ev=>{dragged=true;onMove(r,ev.clientX-x0,ev.clientY-y0)};
+ const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);setTimeout(()=>dragged=false,0)};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
+const W=()=>innerWidth,H=()=>innerHeight;
+drag(hd,(r,dx,dy)=>{sh.style.left=Math.min(Math.max(r.left+dx,40-r.width),W()-60)+'px';sh.style.top=Math.min(Math.max(r.top+dy,0),H()-50)+'px'});
+drag(gr,(r,dx,dy)=>{sh.style.width=Math.min(Math.max(r.width+dx,300),W()-r.left-4)+'px';sh.style.height=Math.min(Math.max(r.height+dy,220),H()-r.top-4)+'px'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if(e.key==='Tab'&&m.classList.contains('open')){const f=[m.querySelector('.x'),go];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[1].focus()}else if(!e.shiftKey&&document.activeElement===f[1]){e.preventDefault();f[0].focus()}}});
-go.onclick=()=>{m.classList.remove('open');show('depth');const t=document.getElementById(cur.id);t.scrollIntoView({behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')};
+go.onclick=()=>{savedY=window.scrollY;pillFrom=lastBtn;m.classList.remove('open');show('depth');fromPill=true;bp.hidden=false;const t=document.getElementById(cur.id);t.scrollIntoView({behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')};
 
 (function(){const F=document.getElementById('djtFull'),H=document.getElementById('djtHair'),cap=document.getElementById('shrinkCap'),btn=document.getElementById('shrinkGo');
  const sizes=[100,83,67,50,33,17];
