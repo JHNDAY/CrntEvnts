@@ -2,6 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trump's Political Grip Wanes as GOP Defies Him, Foreign Leaders Look Past Him</title>
+<meta name="claude:search" content="Broadsheet-style news briefing on President Trump's standing with Republicans and foreign leaders after the 2026 midterms. Readers switch between an At a Glance grid of headlines that unfold into short summaries and an In Depth spread with key numbers, a timeline and discussion points. Opens with a short photo animation.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Courier+Prime:wght@400;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /*
@@ -29,6 +30,20 @@ a{color:var(--ink)}
 .card h3{font:700 1.3rem/1.2 'Playfair Display',serif;margin:.3em 0 .5em;cursor:pointer}
 .card ul{margin:0 0 12px 1.1em;padding:0;flex:1}
 .card li{margin-bottom:.3em}
+#glance{align-items:start}
+.card h3{margin-bottom:0}
+.drill{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;cursor:pointer}
+.drill::after{content:'+';flex:none;font:700 1.5rem/1 'Courier Prime',monospace;color:var(--gold)}
+.drill[aria-expanded=true]::after{content:'\2212'}
+.drill:hover{color:var(--gold)}
+.drill:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sum{padding-top:10px}
+.sumbar{display:flex;justify-content:flex-end;margin:0 0 14px}
+.sumall{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;font:700 .95rem 'Courier Prime',monospace;letter-spacing:.06em;cursor:pointer}
+.sumall::after{content:'+';font-size:1.4rem;line-height:1;color:var(--gold)}
+.sumall[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sumall[aria-pressed=true]::after{content:'\2212'}
+.sumall:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .btn{min-height:44px;font:700 .85rem 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:10px 16px;cursor:pointer;align-self:flex-start}
 .depth{columns:2 340px;column-gap:40px;column-rule:1px solid var(--gold)}
 .depth section,.depth aside{break-inside:avoid-column;margin-bottom:22px;scroll-margin-top:20px}
@@ -97,6 +112,7 @@ footer{margin-top:30px;border-top:4px double var(--gold);padding-top:10px;text-a
   <button class="tab" role="tab" aria-selected="true" data-view="glance">At a Glance</button>
   <button class="tab" role="tab" aria-selected="false" data-view="depth">In Depth</button>
 </nav>
+<div class="sumbar" id="sumbar"><button class="sumall" id="sumall" aria-pressed="false" title="Open all summaries">Summary</button></div>
 <main id="glance" class="grid"></main>
 <main id="depth" class="depth" hidden>
 
@@ -227,11 +243,15 @@ const STORIES=[
  detail:'<p>Sean Wilentz predicts Trump will double down rather than seek compromise. Officials note he can still act through executive authority, though courts have blocked some projects. Marc Short warns that Trump has been counted out too early before.</p>'}
 ];
 const g=document.getElementById('glance'),m=document.getElementById('modal'),mk=document.getElementById('mk'),mh=document.getElementById('mh'),mb=document.getElementById('mb'),go=document.getElementById('go');let cur=null,lastBtn=null;
+const sa=document.getElementById('sumall');
+function setSum(c,open){c.querySelector('.sum').hidden=!open;c.querySelector('.drill').setAttribute('aria-expanded',open)}
+function syncAll(){const all=[...g.querySelectorAll('.sum')].every(x=>!x.hidden);sa.setAttribute('aria-pressed',all);sa.title=all?'Close all summaries':'Open all summaries'}
+sa.onclick=()=>{const open=sa.getAttribute('aria-pressed')!=='true';g.querySelectorAll('.card').forEach(c=>setSum(c,open));syncAll()};
 STORIES.forEach(s=>{const c=document.createElement('article');c.className='card';
- c.innerHTML=`<div class="kicker">${s.kicker}</div><h3>${s.head}</h3><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul><div class="cardbtns"><button class="btn">Details ▸</button><button class="btn discbtn">Discussion points ▸</button></div>`;
- const b=c.querySelector('.btn');b.onclick=()=>openM(s,b);const d=c.querySelector('.discbtn');d.onclick=()=>openDisc(s.id,d,s.head);c.querySelector('h3').onclick=()=>openM(s,b);g.appendChild(c)});
+ c.innerHTML=`<div class="kicker">${s.kicker}</div><h3><button class="drill" aria-expanded="false" aria-controls="sum-${s.id}">${s.head}</button></h3><div class="sum" id="sum-${s.id}" hidden><ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul><div class="cardbtns"><button class="btn">Details ▸</button><button class="btn discbtn">Discussion points ▸</button></div></div>`;
+ const b=c.querySelector('.btn');b.onclick=()=>openM(s,b);const d=c.querySelector('.discbtn');d.onclick=()=>openDisc(s.id,d,s.head);const dr=c.querySelector('.drill');dr.onclick=()=>{setSum(c,c.querySelector('.sum').hidden);syncAll()};g.appendChild(c)});
 function show(v){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===v));
- g.hidden=v!=='glance';document.getElementById('depth').hidden=v!=='depth'}
+ g.hidden=document.getElementById('sumbar').hidden=v!=='glance';document.getElementById('depth').hidden=v!=='depth'}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{endPill();show(t.dataset.view)});
 let fromPill=false,savedY=0,pillFrom=null;const bp=document.getElementById('backpill');
 function endPill(){fromPill=false;bp.hidden=true}

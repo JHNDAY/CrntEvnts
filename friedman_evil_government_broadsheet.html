@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This Evil Government Is Gone: At a Glance</title>
-<meta name="claude:search" content="A broadsheet-newspaper style briefing on a Thomas L. Friedman opinion column about Israel's change of government. Readers scan an At a Glance front page of topic tiles and click any tile to open an In Depth panel with details, figures and voices from the column. Includes a parliament seat chart, a critics' view and discussion questions.">
+<meta name="claude:search" content="A broadsheet-newspaper style briefing on a Thomas L. Friedman opinion column about Israel's change of government. Readers scan an At a Glance front page of headlines that unfold into short summaries, each with a link to an In Depth panel with details, figures and voices from the column. Includes a parliament seat chart, a critics' view and discussion questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Courier+Prime:wght@400;700&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit}
     <h2>Israelis Oust Netanyahu; Columnist Hails an Arab-Backed Rescue of Democracy</h2>
     <p class="deck">Friedman argues that Gadi Eisenkot's new minority government, sustained by Arab parties, is Israel's chance at a "second impression" — if it can survive the backlash.</p>
     <p class="lede">In his column, Friedman places Israel's vote alongside Hungary's this year and America's last month: electorates deciding the gravest danger was their own government. He celebrates the result, yet warns that a defeated Netanyahu and his hard-right partners will now try to make the new government fail.</p>
-    <p class="mono" style="color:var(--soft)">Click any story below to open the In Depth page.</p>
+    <p class="mono" style="color:var(--soft)">Click any headline below for its summary, then “Read in depth” for the full page.</p>
   </div>
   <div class="chartbox">
     <div class="mono" style="color:var(--soft)">The arithmetic of a new government</div>
@@ -74,19 +74,31 @@ button{font:inherit;color:inherit}
 .sec h3{font-size:24px;white-space:nowrap}
 .sec::after{content:"";flex:1;border-top:1px solid var(--rule)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--hair)}
-.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);cursor:pointer;min-height:44px;transition:background .2s}
+.tile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);min-height:44px;transition:background .2s}
 .tile:hover{background:var(--paper)}
-.tile:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.drill{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;cursor:pointer}
+.drill::after{content:'+';flex:none;font:700 1.5rem/1 'Courier Prime',monospace;color:var(--gold)}
+.drill[aria-expanded=true]::after{content:'\2212'}
+.drill:hover{color:var(--gold)}
+.drill:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sum{display:flex;flex-direction:column;gap:8px;flex:1}
+.sum[hidden]{display:none}
+.sumall{order:2;background:var(--bg);color:var(--ink);border:1.5px solid var(--rule);display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;font:700 .95rem 'Courier Prime',monospace;letter-spacing:.06em;cursor:pointer}
+.sumall::after{content:'+';font-size:1.4rem;line-height:1;color:var(--gold)}
+.sumall[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sumall[aria-pressed=true]::after{content:'\2212'}
+.sumall:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .tile .k{font-family:"Courier Prime",monospace;font-size:13px;color:var(--gold)}
 .tile h4{font:700 22px/1.15 "Playfair Display",serif;margin:0;text-wrap:balance}
 .tile p{margin:0;font-size:15.5px;color:var(--soft)}
 .tile .stat{font:900 30px/1 "Playfair Display",serif}
-.tile .more{margin-top:auto;font-family:"Courier Prime",monospace;font-size:14px;border-top:1px dotted var(--hair);padding-top:8px}
+.tile .more{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;margin-top:auto;font-family:"Courier Prime",monospace;font-size:14px;border-top:1px dotted var(--hair);padding-top:8px}
+.tile .more:hover{color:var(--gold)}.tile .more:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .tile.wide{grid-column:span 2}
 @media(max-width:620px){.tile.wide{grid-column:auto}}
 </style>
 <main class="wrap">
-  <div class="sec"><h3>At a Glance</h3></div>
+  <div class="sec"><h3>At a Glance</h3><button class="sumall" id="sumall" aria-pressed="false" title="Open all summaries">Summary</button></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -149,17 +161,21 @@ d:`<p>Friedman's column is advocacy. Supporters of Netanyahu and his allies woul
 d:`<ol><li>Friedman groups Israel's vote with Hungary's and America's. Is that a fair comparison or a stretch?</li><li>Can a minority government that depends on outside support push through big decisions like a Gaza withdrawal?</li><li>Is Friedman right that Jewish-led liberal democracy in Israel now needs Arab partners? What would that mean for Israeli identity?</li><li>Which of his seven charges is strongest? Which would a Netanyahu supporter most dispute?</li><li>"Too late" or "never too late": which scenario do you find more convincing, and why?</li><li>Friedman ends with "pessimism? What's the point?" Is optimism a strategy or a temperament?</li></ol>`}
 ];
 const grid=document.getElementById('grid');
-grid.innerHTML=T.map((x,i)=>`<button class="tile${x.wide?' wide':''}" data-i="${i}" aria-haspopup="dialog"><span class="k">${x.k}</span><h4>${x.t}</h4>${x.s?`<span class="stat">${x.s}</span>`:''}<p>${x.g}</p><span class="more">Read in depth →</span></button>`).join('');
+grid.innerHTML=T.map((x,i)=>`<article class="tile${x.wide?' wide':''}"><span class="k">${x.k}</span><h4><button class="drill" aria-expanded="false" aria-controls="sum-${x.id}">${x.t}</button></h4><div class="sum" id="sum-${x.id}" hidden>${x.s?`<span class="stat">${x.s}</span>`:''}<p>${x.g}</p><button class="more" data-i="${i}" aria-haspopup="dialog">Read in depth →</button></div></article>`).join('');
 const dlg=document.getElementById('dlg');let cur=0;
 const open=i=>{cur=(i+T.length)%T.length;const x=T[cur];document.getElementById('dk').textContent=x.k;document.getElementById('dt').textContent=x.t;document.getElementById('dbody').innerHTML=x.d;dlg.scrollTop=0;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}try{history.replaceState(null,'','#'+x.id)}catch(e){}};
 const shut=()=>{dlg.close();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
-grid.addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)open(+b.dataset.i)});
+const sa=document.getElementById('sumall');
+function setSum(c,open){c.querySelector('.sum').hidden=!open;c.querySelector('.drill').setAttribute('aria-expanded',open)}
+function syncAll(){const all=[...grid.querySelectorAll('.sum')].every(x=>!x.hidden);sa.setAttribute('aria-pressed',all);sa.title=all?'Close all summaries':'Open all summaries'}
+sa.onclick=()=>{const open=sa.getAttribute('aria-pressed')!=='true';grid.querySelectorAll('.tile').forEach(c=>setSum(c,open));syncAll()};
+grid.addEventListener('click',e=>{const h=e.target.closest('.drill');if(h){const c=h.closest('.tile');setSum(c,c.querySelector('.sum').hidden);syncAll();return}const b=e.target.closest('.more');if(b)open(+b.dataset.i)});
 document.getElementById('close').onclick=shut;
 document.getElementById('prev').onclick=()=>open(cur-1);
 document.getElementById('next').onclick=()=>open(cur+1);
 dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
-dlg.addEventListener('close',()=>{const b=grid.querySelector(`[data-i="${cur}"]`);b&&b.focus()});
+dlg.addEventListener('close',()=>{const b=grid.querySelector(`[data-i="${cur}"]`);if(b)(b.closest('.sum').hidden?b.closest('.tile').querySelector('.drill'):b).focus()});
 const fromHash=()=>{const i=T.findIndex(x=>x.id===location.hash.slice(1));if(i>=0)open(i)};
 window.addEventListener('hashchange',fromHash);fromHash();
 /* hemicycle */
