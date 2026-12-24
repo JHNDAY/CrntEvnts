@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AfterWord — BOLLI Current Events, December 22, 2026</title>
+  <meta name="claude:search" content="Press roundup following the BOLLI Current Events discussion of December 22, 2026. Readers open eight color-coded topic cards to see short summaries of news coverage, each linked to specific articles, with notes on where the coverage agrees or differs with what the group said. News digest, media review, discussion follow-up.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #a8c4e8;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    /* ── HEADER ──────────────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+      padding: 36px 32px 28px;
+      text-align: center;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SOURCE PILLS ────────────────────────────────────── */
+    .sources-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .sources-bar a {
+      font-size: 11px;
+      color: #fff;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 4px;
+      padding: 3px 10px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .sources-bar a:hover { background: rgba(255,255,255,0.35); }
+
+    /* ── LEGEND ──────────────────────────────────────────── */
+    .legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px 10px;
+      font-size: 12px;
+      color: #1e3c72;
+      background: #a8c4e8;
+    }
+    .legend-bar {
+      width: 160px;
+      height: 7px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #cc0000, #ff6600, #ff9944, #ffcc55, #5577ff);
+    }
+
+    /* ── INSTRUCTIONS ────────────────────────────────────── */
+    .instructions {
+      text-align: center;
+      font-size: 12px;
+      color: #2c3e60;
+      padding-bottom: 12px;
+      letter-spacing: 0.03em;
+      background: #a8c4e8;
+    }
+
+    /* ── TOPIC CARDS ─────────────────────────────────────── */
+    .topics-list {
+      padding: 0 20px 30px;
+      background: #a8c4e8;
+    }
+
+    .card {
+      margin-bottom: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      padding: 16px 20px;
+      cursor: pointer;
+      user-select: none;
+      color: white;
+      position: relative;
+      gap: 12px;
+      transition: filter 0.2s;
+    }
+    .card-header:hover { filter: brightness(1.08); }
+
+    .level-1 { background: linear-gradient(135deg, #cc0000 0%, #990000 100%); }
+    .level-2 { background: linear-gradient(135deg, #e63000 0%, #c02000 100%); }
+    .level-3 { background: linear-gradient(135deg, #e86a00 0%, #c05000 100%); }
+    .level-4 { background: linear-gradient(135deg, #d4a000 0%, #a07800 100%); }
+    .level-5 { background: linear-gradient(135deg, #2e9e5a 0%, #1a7040 100%); }
+    .level-6 { background: linear-gradient(135deg, #2a7fcc 0%, #1a5a99 100%); }
+    .level-7 { background: linear-gradient(135deg, #1a5fa8 0%, #0e3d70 100%); }
+    .level-8 { background: linear-gradient(135deg, #5533aa 0%, #3a1f77 100%); }
+
+    .card-rank {
+      font-size: 11px;
+      opacity: 0.7;
+      min-width: 22px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .card-count {
+      font-size: 12px;
+      background: rgba(0,0,0,0.25);
+      padding: 3px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .card-chevron {
+      font-size: 16px;
+      opacity: 0.8;
+      transition: transform 0.3s ease;
+    }
+    .card-chevron.rotated { transform: rotate(180deg); }
+
+    /* ── CARD BODY ───────────────────────────────────────── */
+    .card-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out;
+      background: #b8ccec;
+    }
+    .card-body.expanded { max-height: 9000px; }
+
+    .card-body-inner {
+      padding: 18px 20px 20px;
+      border-top: 2px solid rgba(102,126,234,0.25);
+    }
+
+    /* ── SUBTOPIC CARDS ──────────────────────────────────── */
+    .subtopics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .subtopic {
+      background: white;
+      border-left: 3px solid #667eea;
+      border-radius: 6px;
+      padding: 11px 14px;
+      box-shadow: 0 2px 6px rgba(102,126,234,0.12);
+    }
+
+    .subtopic-src {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(102,126,234,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .subtopic-src a {
+      font-size: 10px;
+      color: #2a5298;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 3px;
+      padding: 2px 7px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .subtopic-src a:hover {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    .subtopic-title {
+      font-weight: 600;
+      color: #1e3c72;
+      font-size: 0.875rem;
+      margin-bottom: 5px;
+    }
+
+    .subtopic-detail {
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.55;
+    }
+
+    /* ── SECTION SOURCES ─────────────────────────────────── */
+    .section-sources {
+      font-size: 11px;
+      color: #888;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .section-sources strong { color: #555; }
+    .section-sources a {
+      color: #2a5298;
+      text-decoration: none;
+      background: #eef2ff;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .section-sources a:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .footer {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+    .footer a {
+      color: #a8c4ff;
+      text-decoration: none;
+    }
+    .footer a:hover { text-decoration: underline; color: #fff; }
+
+    @media (max-width: 600px) {
+      .subtopics-grid { grid-template-columns: 1fr; }
+      .header h1 { font-size: 1.4rem; }
+    }
+  
+    .card-header:focus-visible { outline: 3px solid #1e3c72; outline-offset: -3px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>📰 AfterWord · BOLLI Current Events · December 22, 2026</h1>
+    <div class="subtitle">8 Coverage Areas &nbsp;·&nbsp; What the Press Was Saying &nbsp;·&nbsp; 35 Sources</div>
+
+    <div class="sources-bar">
+      <a href="https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/" target="_blank" rel="noopener">Times of Israel</a>
+      <a href="https://jpost.com/israel-news/politics-and-diplomacy/article-917786" target="_blank" rel="noopener">Jerusalem Post</a>
+      <a href="https://jewishinsider.com/2026/12/gadi-eisenkot-yashar-israeli-government-knesset-confirmation-vote/" target="_blank" rel="noopener">Jewish Insider</a>
+      <a href="https://www.al-monitor.com/originals/2026/12/israels-eisenkot-says-he-can-unseat-netanyahu-after-down-wire-talks" target="_blank" rel="noopener">Al-Monitor</a>
+      <a href="https://www.ynetnews.com/article/bjci4xrbxl" target="_blank" rel="noopener">Ynet</a>
+      <a href="https://thenationalnews.com/news/mena/2026/12/14/eisenkot-approves-highest-level-inquiry-into-october-7-attacks" target="_blank" rel="noopener">The National</a>
+      <a href="https://foxnews.com/world/eisenkots-cabinet-approves-oct-7-investigation-3-years-after-terrorist-attack" target="_blank" rel="noopener">Fox News</a>
+      <a href="https://www.wsoctv.com/news/world/israel-will-have-new/HQSECXAK7UZ5BJ2F55DQT46L4Y/?outputType=amp" target="_blank" rel="noopener">Associated Press</a>
+      <a href="https://www.goodmorningamerica.com/news/story/trump-vetoes-2nd-epstein-files-transparency-act-138991561" target="_blank" rel="noopener">ABC News</a>
+      <a href="https://news.bgov.com/bloomberg-government-news/congress-overrides-epstein-veto-in-major-gop-rebuff-to-trump" target="_blank" rel="noopener">Bloomberg</a>
+      <a href="https://justthenews.com/politics-policy/outgoing-house-senate-fire-parting-shot-trump-epstein-veto-override" target="_blank" rel="noopener">Just the News</a>
+      <a href="https://www.opb.org/article/2026/12/17/trump-vetoes-epstein-transparency-bill/" target="_blank" rel="noopener">NPR</a>
+      <a href="https://www.nextgov.com/policy/2026/12/lutnick-defends-commerces-chip-export-controls-senators-question-nvidia-oversight/417872/" target="_blank" rel="noopener">Nextgov</a>
+      <a href="https://techpolicy.press/transcript-of-commerce-secretary-howard-lutnicks-testimony-to-the-senate-banking-committee" target="_blank" rel="noopener">Tech Policy Press</a>
+      <a href="https://www.newsfromthestates.com/node/442958" target="_blank" rel="noopener">States Newsroom</a>
+      <a href="https://aljazeera.com/news/2026/12/17/streets-on-fire-political-violence-grips-israel-for-another-night" target="_blank" rel="noopener">Al Jazeera</a>
+      <a href="https://www.commondreams.org/news/netanyahu-israel-civil-war" target="_blank" rel="noopener">Common Dreams</a>
+      <a href="https://www.rferl.org/a/trump-putin-ukraine-deal-zelenskyy-g20-summit/33920774.html" target="_blank" rel="noopener">RFE/RL</a>
+      <a href="https://www.hawaiitribune-herald.com/2026/12/16/nation-world-news/g20-takeaways-a-win-for-russia-a-warm-welcome-for-xi-and-little-progress-on-ai" target="_blank" rel="noopener">Reuters</a>
+      <a href="https://deseret.com/politics/2026/12/14/russian-president-vladimir-putin-plans-to-join-global-summit-remotely-president-trump-leaves-out-zelenskyy" target="_blank" rel="noopener">Deseret News</a>
+      <a href="https://katv.com/news/nation-world/defense-bill-fails-in-senate-for-first-time-in-65-years" target="_blank" rel="noopener">The National News Desk</a>
+      <a href="https://fortune.com/2026/12/20/pete-hegseth-pentagon-budget-congress-ndaa-defense-authorization-act-military-pay-raises-trump-battleship/" target="_blank" rel="noopener">Fortune</a>
+      <a href="https://washingtontimes.com/news/2026/dec/20/defense-policy-bill-stalled-65-year-streak" target="_blank" rel="noopener">Washington Times</a>
+      <a href="https://reason.com/2026/12/16/congress-fails-to-pass-military-budget-bill/" target="_blank" rel="noopener">Reason</a>
+      <a href="https://pbs.org/newshour/show/hegseth-faces-impeachment-push-as-congress-returns-to-washington" target="_blank" rel="noopener">PBS NewsHour</a>
+      <a href="https://www.semafor.com/article/10/09/2026/democrats-unite-around-hegseth-impeachment-push" target="_blank" rel="noopener">Semafor</a>
+      <a href="https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html" target="_blank" rel="noopener">CNBC</a>
+      <a href="https://www.pewresearch.org/global/2026/09/15/many-israelis-and-palestinians-say-they-cannot-coexist-peacefully-and-explain-why/" target="_blank" rel="noopener">Pew Research Center</a>
+      <a href="https://www.fingerlakes1.com/2026/09/16/most-israelis-and-west-bank-palestinians-doubt-peaceful-two-state-coexistence-pew-finds/" target="_blank" rel="noopener">FingerLakes1</a>
+      <a href="https://www.jta.org/2026/04/09/united-states/60-of-americans-have-an-unfavorable-view-of-israel-up-sharply-since-2022-survey-shows" target="_blank" rel="noopener">JTA</a>
+      <a href="https://www.ibtimes.co.uk/trump-family-crypto-venture-wlfi-token-losses-1835935" target="_blank" rel="noopener">IBTimes UK</a>
+      <a href="https://financefeeds.com/trump-crypto-holdings-lose-4-billion-cnbc/" target="_blank" rel="noopener">FinanceFeeds</a>
+      <a href="https://cryptobriefing.com/trump-family-crypto-holdings-lose-4-billion/" target="_blank" rel="noopener">Crypto Briefing</a>
+      <a href="https://www.alternet.org/trump-power-midterms-fading/" target="_blank" rel="noopener">AlterNet</a>
+      <a href="https://www.nationalreview.com/corner/donald-trump-is-now-the-lamest-of-lame-ducks/amp/" target="_blank" rel="noopener">National Review</a>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span>High coverage</span>
+    <div class="legend-bar"></div>
+    <span>Emerging story</span>
+  </div>
+  <div class="instructions">Click any topic to expand · One section open at a time</div>
+
+  <div class="topics-list">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-header level-1" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">01</span>
+        <span class="card-title">Israel's New Government: Eisenkot In, Netanyahu Out</span>
+        <span class="card-count">High coverage</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">Sworn In by 58 to 50</div>
+              <div class="subtopic-detail">The Knesset approved Gadi Eisenkot's minority government on December 10. All eight Ra'am lawmakers backed it from outside the coalition; the 11 members of the Arab Joint List stayed out of the vote. United Torah Judaism, long Netanyahu's partner, joined the cabinet, as Francesca described.</div>
+              <div class="subtopic-src"><a href="https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/" target="_blank" rel="noopener">Times of Israel</a><a href="https://jpost.com/israel-news/politics-and-diplomacy/article-917786" target="_blank" rel="noopener">Jerusalem Post</a><a href="https://jewishinsider.com/2026/12/gadi-eisenkot-yashar-israeli-government-knesset-confirmation-vote/" target="_blank" rel="noopener">Jewish Insider</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">"I've Done It": Was He Sure?</div>
+              <div class="subtopic-detail">Eisenkot called President Herzog on December 6, about three hours before his mandate ran out. The Times of Israel judged that he was not certain of his majority when he made the call. That supports much of John's account of a calculated gamble, though the press stops short of saying he lied.</div>
+              <div class="subtopic-src"><a href="https://www.timesofisrael.com/not-absolutely-sure-he-has-a-majority-eisenkot-decides-its-now-or-never/" target="_blank" rel="noopener">Times of Israel</a><a href="https://www.al-monitor.com/originals/2026/12/israels-eisenkot-says-he-can-unseat-netanyahu-after-down-wire-talks" target="_blank" rel="noopener">Al-Monitor</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">The Draft Exemption Moves Ahead</div>
+              <div class="subtopic-detail">The group had the Haredi draft as stalled. Coverage goes further: the cabinet has unanimously approved the principles of an exemption plan. A leaked draft would exempt full-time Torah students and require others to enlist, close to what John recalled. Eisenkot told activists it would bring in 10,000 more Haredi soldiers over two years.</div>
+              <div class="subtopic-src"><a href="https://www.ynetnews.com/article/bjci4xrbxl" target="_blank" rel="noopener">Ynet</a><a href="https://www.ynetnews.com/article/sjmik5sl7l" target="_blank" rel="noopener">Ynet: leaked draft</a><a href="https://www.timesofisrael.com/eisenkot-seeks-to-defend-haredi-draft-deal-in-tense-meeting-with-idf-service-activists/" target="_blank" rel="noopener">Times of Israel</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">October 7 Inquiry Approved</div>
+              <div class="subtopic-detail">On December 14 the cabinet voted unanimously for a state commission of inquiry, which Netanyahu had long resisted. Its scope runs from the 2014 Gaza war to January 2026, so it covers Eisenkot's own years as army chief, the point George and Francesca debated.</div>
+              <div class="subtopic-src"><a href="https://thenationalnews.com/news/mena/2026/12/14/eisenkot-approves-highest-level-inquiry-into-october-7-attacks" target="_blank" rel="noopener">The National</a><a href="https://foxnews.com/world/eisenkots-cabinet-approves-oct-7-investigation-3-years-after-terrorist-attack" target="_blank" rel="noopener">Fox News</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Will Netanyahu Be Back?</div>
+              <div class="subtopic-detail">AP counted 19 years in power out of the past 30 and reported his vow to return. That was Sally's bet, too. The Jerusalem Report profiled the general behind the upset, who likes to point out that Rabin and Ehud Barak were also army chiefs before they led the country.</div>
+              <div class="subtopic-src"><a href="https://www.wsoctv.com/news/world/israel-will-have-new/HQSECXAK7UZ5BJ2F55DQT46L4Y/?outputType=amp" target="_blank" rel="noopener">AP via WSOC</a><a href="https://www.jpost.com/jerusalem-report/article-918247" target="_blank" rel="noopener">Jerusalem Report</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/" target="_blank" rel="noopener">Times of Israel</a> <a href="https://jpost.com/israel-news/politics-and-diplomacy/article-917786" target="_blank" rel="noopener">Jerusalem Post</a> <a href="https://jewishinsider.com/2026/12/gadi-eisenkot-yashar-israeli-government-knesset-confirmation-vote/" target="_blank" rel="noopener">Jewish Insider</a> <a href="https://www.al-monitor.com/originals/2026/12/israels-eisenkot-says-he-can-unseat-netanyahu-after-down-wire-talks" target="_blank" rel="noopener">Al-Monitor</a> <a href="https://www.ynetnews.com/article/bjci4xrbxl" target="_blank" rel="noopener">Ynet</a> <a href="https://thenationalnews.com/news/mena/2026/12/14/eisenkot-approves-highest-level-inquiry-into-october-7-attacks" target="_blank" rel="noopener">The National</a> <a href="https://foxnews.com/world/eisenkots-cabinet-approves-oct-7-investigation-3-years-after-terrorist-attack" target="_blank" rel="noopener">Fox News</a> <a href="https://www.wsoctv.com/news/world/israel-will-have-new/HQSECXAK7UZ5BJ2F55DQT46L4Y/?outputType=amp" target="_blank" rel="noopener">Associated Press</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-header level-2" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">02</span>
+        <span class="card-title">Epstein Files: Congress Overrides Trump's Veto</span>
+        <span class="card-count">High coverage</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">415 to 5, and 98 to 1</div>
+              <div class="subtopic-detail">Trump vetoed the Epstein Files Transparency Act II just before midnight on December 16. By the end of the next day both chambers had overridden him and the bill was law. George's vote totals match the press reports exactly.</div>
+              <div class="subtopic-src"><a href="https://www.goodmorningamerica.com/news/story/trump-vetoes-2nd-epstein-files-transparency-act-138991561" target="_blank" rel="noopener">ABC News</a><a href="https://www.fox19.com/2026/12/17/house-votes-overwhelmingly-override-trumps-veto-epstein-transparency-bill/?outputType=amp" target="_blank" rel="noopener">AP via Fox 19</a><a href="https://news.bgov.com/bloomberg-government-news/congress-overrides-epstein-veto-in-major-gop-rebuff-to-trump" target="_blank" rel="noopener">Bloomberg Government</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">The Lone Senate No</div>
+              <div class="subtopic-detail">Tommy Tuberville of Alabama cast the only Senate vote to sustain the veto. Reports treated the override as an outgoing Republican Congress breaking with its own president on the way out the door.</div>
+              <div class="subtopic-src"><a href="https://justthenews.com/politics-policy/outgoing-house-senate-fire-parting-shot-trump-epstein-veto-override" target="_blank" rel="noopener">Just the News</a><a href="https://news.bgov.com/bloomberg-government-news/congress-overrides-epstein-veto-in-major-gop-rebuff-to-trump" target="_blank" rel="noopener">Bloomberg Government</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">When Was the Last Override?</div>
+              <div class="subtopic-detail">AP says this is the first since lawmakers overrode Trump's first-term veto of a defense bill on New Year's Day, which was in 2021. George had put it at 10 years, so the real gap is closer to six.</div>
+              <div class="subtopic-src"><a href="https://www.wpxi.com/news/politics/how-congress-can/3PF5FXG5HE4ZBHLCUPPEQKOKHA/" target="_blank" rel="noopener">AP via WPXI</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">What Comes Next</div>
+              <div class="subtopic-detail">The law presses the Justice Department to release more records. The department has signaled it may challenge parts of it in court, so the fight over the files is likely to continue into the new Congress.</div>
+              <div class="subtopic-src"><a href="https://www.fox19.com/2026/12/17/house-votes-overwhelmingly-override-trumps-veto-epstein-transparency-bill/?outputType=amp" target="_blank" rel="noopener">AP via Fox 19</a><a href="https://www.opb.org/article/2026/12/17/trump-vetoes-epstein-transparency-bill/" target="_blank" rel="noopener">NPR via OPB</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://www.goodmorningamerica.com/news/story/trump-vetoes-2nd-epstein-files-transparency-act-138991561" target="_blank" rel="noopener">ABC News</a> <a href="https://www.fox19.com/2026/12/17/house-votes-overwhelmingly-override-trumps-veto-epstein-transparency-bill/?outputType=amp" target="_blank" rel="noopener">Associated Press</a> <a href="https://news.bgov.com/bloomberg-government-news/congress-overrides-epstein-veto-in-major-gop-rebuff-to-trump" target="_blank" rel="noopener">Bloomberg</a> <a href="https://justthenews.com/politics-policy/outgoing-house-senate-fire-parting-shot-trump-epstein-veto-override" target="_blank" rel="noopener">Just the News</a> <a href="https://www.opb.org/article/2026/12/17/trump-vetoes-epstein-transparency-bill/" target="_blank" rel="noopener">NPR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-header level-3" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">03</span>
+        <span class="card-title">Lutnick and NVIDIA: Senators from Both Parties Pile On</span>
+        <span class="card-count">High coverage</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">Two Lists, One Big Argument</div>
+              <div class="subtopic-detail">Lutnick told the Banking Committee on December 17 that NVIDIA's internal no-sell list was effectively the same as the government's entity list. Republican chairman Tim Scott flatly disagreed: one is enforced by law and the other is a private corporate policy. George made the same point.</div>
+              <div class="subtopic-src"><a href="https://www.opb.org/article/2026/12/17/5-takeaways-from-commerce-secretary-lutnicks-senate-testimony/" target="_blank" rel="noopener">NPR via OPB</a><a href="https://www.nextgov.com/policy/2026/12/lutnick-defends-commerces-chip-export-controls-senators-question-nvidia-oversight/417872/" target="_blank" rel="noopener">Nextgov</a><a href="https://techpolicy.press/transcript-of-commerce-secretary-howard-lutnicks-testimony-to-the-senate-banking-committee" target="_blank" rel="noopener">Hearing transcript</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">The 18-Month Gap</div>
+              <div class="subtopic-detail">NVIDIA cut off Singapore-based Megaspeed in June 2025; Commerce did not add it to the entity list until late November 2026. Senators wanted to know why. Lutnick said he was not alerted until a State Department notice in September.</div>
+              <div class="subtopic-src"><a href="https://www.newsfromthestates.com/node/442958" target="_blank" rel="noopener">States Newsroom</a><a href="https://www.nextgov.com/policy/2026/12/lutnick-defends-commerces-chip-export-controls-senators-question-nvidia-oversight/417872/" target="_blank" rel="noopener">Nextgov</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">The Circular Firing Squad</div>
+              <div class="subtopic-detail">Lutnick blamed Treasury's Scott Bessent and trade representative Jamieson Greer for holding back on China. Senator John Kennedy, a Republican, said he didn't believe Commerce had been told to stand down. It bears out Hilary's line about throwing everyone under the bus.</div>
+              <div class="subtopic-src"><a href="https://www.opb.org/article/2026/12/17/5-takeaways-from-commerce-secretary-lutnicks-senate-testimony/" target="_blank" rel="noopener">NPR via OPB</a><a href="https://techpolicy.press/transcript-of-commerce-secretary-howard-lutnicks-testimony-to-the-senate-banking-committee" target="_blank" rel="noopener">Hearing transcript</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Will Alice Huang Be Indicted?</div>
+              <div class="subtopic-detail">The Kents remembered this correctly. Lutnick said he expected charges against Alice Huang and an associate, and Attorney General Todd Blanche said he didn't know what that was based on. No charges had been reported in the coverage reviewed here.</div>
+              <div class="subtopic-src"><a href="https://www.opb.org/article/2026/12/17/5-takeaways-from-commerce-secretary-lutnicks-senate-testimony/" target="_blank" rel="noopener">NPR via OPB</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Can Lutnick Survive?</div>
+              <div class="subtopic-detail">Several Democrats said he should resign or is unfit for the job, and Kennedy said he was hurting the president. The White House said Trump has complete confidence in him.</div>
+              <div class="subtopic-src"><a href="https://www.opb.org/article/2026/12/17/5-takeaways-from-commerce-secretary-lutnicks-senate-testimony/" target="_blank" rel="noopener">NPR via OPB</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Huang's Own Hearing</div>
+              <div class="subtopic-detail">Two weeks earlier, on December 3, Jensen Huang faced more than three hours of hostile questions from both parties about chip smuggling and his relationship with Alice Huang. He has denied knowing that chips were reaching China.</div>
+              <div class="subtopic-src"><a href="https://indianacapitalchronicle.com/2026/12/04/repub/us-senators-from-both-parties-grill-nvidia-boss-over-relationship-with-chinese-national/" target="_blank" rel="noopener">States Newsroom</a><a href="https://www.boston25news.com/news/latest-jensen-huang/LOVW6NFZL467DHDMBCVKNQV4LY/" target="_blank" rel="noopener">AP via Boston 25</a><a href="https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee" target="_blank" rel="noopener">Hearing transcript</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://www.opb.org/article/2026/12/17/5-takeaways-from-commerce-secretary-lutnicks-senate-testimony/" target="_blank" rel="noopener">NPR</a> <a href="https://www.nextgov.com/policy/2026/12/lutnick-defends-commerces-chip-export-controls-senators-question-nvidia-oversight/417872/" target="_blank" rel="noopener">Nextgov</a> <a href="https://techpolicy.press/transcript-of-commerce-secretary-howard-lutnicks-testimony-to-the-senate-banking-committee" target="_blank" rel="noopener">Tech Policy Press</a> <a href="https://www.newsfromthestates.com/node/442958" target="_blank" rel="noopener">States Newsroom</a> <a href="https://www.boston25news.com/news/latest-jensen-huang/LOVW6NFZL467DHDMBCVKNQV4LY/" target="_blank" rel="noopener">Associated Press</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-header level-4" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">04</span>
+        <span class="card-title">Israel's Streets: Riots, Incitement and Talk of Civil War</span>
+        <span class="card-count">High coverage</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">"Death to Arabs" on the Highway</div>
+              <div class="subtopic-detail">Right-wing crowds opposed to the new government blocked Tel Aviv's main highway on December 12, then rioted in Jerusalem on December 15. Arab motorists were surrounded and attacked. This is the violence that shocked Sally.</div>
+              <div class="subtopic-src"><a href="https://www.timesofisrael.com/eisenkot-slams-racist-events-in-jerusalem-after-anti-government-rioters-target-arabs/amp/" target="_blank" rel="noopener">Times of Israel</a><a href="https://aljazeera.com/news/2026/12/17/streets-on-fire-political-violence-grips-israel-for-another-night" target="_blank" rel="noopener">Al Jazeera</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">The Prime Minister Responds</div>
+              <div class="subtopic-detail">Eisenkot condemned the attacks as racist and promised a crackdown. Foreign Minister Yair Lapid said he was ashamed. Police made 18 arrests after attacks on Arab passers-by in the north.</div>
+              <div class="subtopic-src"><a href="https://www.timesofisrael.com/eisenkot-slams-racist-events-in-jerusalem-after-anti-government-rioters-target-arabs/amp/" target="_blank" rel="noopener">Times of Israel</a><a href="https://al-monitor.com/originals/2026/12/netanyahu-urges-more-protests-takes-distance-anti-arab-violence" target="_blank" rel="noopener">AFP via Al-Monitor</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Netanyahu's Role</div>
+              <div class="subtopic-detail">Ra'am's Mansour Abbas blamed the violence on Netanyahu's incitement. Netanyahu distanced himself from it and told supporters to obey the law, while calling them out for another rally.</div>
+              <div class="subtopic-src"><a href="https://al-monitor.com/originals/2026/12/netanyahu-urges-more-protests-takes-distance-anti-arab-violence" target="_blank" rel="noopener">AFP via Al-Monitor</a><a href="https://english.ahram.org.eg/News/586385.aspx" target="_blank" rel="noopener">AP via Ahram</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Is Civil War the Right Phrase?</div>
+              <div class="subtopic-detail">After a much larger protest on December 19 also turned violent, Jerusalem Post columnist Ben Caspit called it a preview of civil war. Sally raised the same fear; John sees the seeds of coexistence. The commentators are divided as well.</div>
+              <div class="subtopic-src"><a href="https://www.commondreams.org/news/netanyahu-israel-civil-war" target="_blank" rel="noopener">Common Dreams</a><a href="https://english.ahram.org.eg/News/586385.aspx" target="_blank" rel="noopener">AP via Ahram</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://www.timesofisrael.com/eisenkot-slams-racist-events-in-jerusalem-after-anti-government-rioters-target-arabs/amp/" target="_blank" rel="noopener">Times of Israel</a> <a href="https://aljazeera.com/news/2026/12/17/streets-on-fire-political-violence-grips-israel-for-another-night" target="_blank" rel="noopener">Al Jazeera</a> <a href="https://al-monitor.com/originals/2026/12/netanyahu-urges-more-protests-takes-distance-anti-arab-violence" target="_blank" rel="noopener">Al-Monitor</a> <a href="https://english.ahram.org.eg/News/586385.aspx" target="_blank" rel="noopener">Associated Press</a> <a href="https://www.commondreams.org/news/netanyahu-israel-civil-war" target="_blank" rel="noopener">Common Dreams</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-header level-5" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">05</span>
+        <span class="card-title">The G20 at Doral: Putin on Screen, Zelensky Shut Out</span>
+        <span class="card-count">Sustained coverage</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">Who Wants Peace?</div>
+              <div class="subtopic-detail">Trump closed the summit on December 15 by saying Putin wanted a deal more than Zelensky did. European leaders took the opposite view; Germany's Friedrich Merz said Moscow alone could end the bloodshed.</div>
+              <div class="subtopic-src"><a href="https://www.rferl.org/a/trump-putin-ukraine-deal-zelenskyy-g20-summit/33920774.html" target="_blank" rel="noopener">RFE/RL</a><a href="https://www.hawaiitribune-herald.com/2026/12/16/nation-world-news/g20-takeaways-a-win-for-russia-a-warm-welcome-for-xi-and-little-progress-on-ai" target="_blank" rel="noopener">Reuters via Hawaii Tribune-Herald</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">The Guest List</div>
+              <div class="subtopic-detail">Putin was invited, declined to travel and spoke by video. Trump said Zelensky was left out because Ukraine isn't a G20 member, yet non-members Armenia and Kazakhstan were invited.</div>
+              <div class="subtopic-src"><a href="https://aljazeera.com/news/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi-amid-global-tensions" target="_blank" rel="noopener">Al Jazeera</a><a href="https://deseret.com/politics/2026/12/14/russian-president-vladimir-putin-plans-to-join-global-summit-remotely-president-trump-leaves-out-zelenskyy" target="_blank" rel="noopener">Deseret News</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Winners and Losers</div>
+              <div class="subtopic-detail">Reuters scored it as a propaganda win for Russia, whose foreign minister was welcomed at Mar-a-Lago. Xi was the guest of honor, but the trade truce with China remains fragile.</div>
+              <div class="subtopic-src"><a href="https://www.hawaiitribune-herald.com/2026/12/16/nation-world-news/g20-takeaways-a-win-for-russia-a-warm-welcome-for-xi-and-little-progress-on-ai" target="_blank" rel="noopener">Reuters via Hawaii Tribune-Herald</a><a href="https://gvwire.com/2026/12/14/western-leaders-denounce-putin-over-ukraine-at-trumps-g20/" target="_blank" rel="noopener">Reuters via GV Wire</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">About That Idol</div>
+              <div class="subtopic-detail">Photographers did record a large gold-colored statue of Trump at the Doral resort. The coverage reviewed here doesn't confirm George's 15 feet.</div>
+              <div class="subtopic-src"><a href="https://deseret.com/politics/2026/12/14/russian-president-vladimir-putin-plans-to-join-global-summit-remotely-president-trump-leaves-out-zelenskyy" target="_blank" rel="noopener">Deseret News</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://www.rferl.org/a/trump-putin-ukraine-deal-zelenskyy-g20-summit/33920774.html" target="_blank" rel="noopener">RFE/RL</a> <a href="https://www.hawaiitribune-herald.com/2026/12/16/nation-world-news/g20-takeaways-a-win-for-russia-a-warm-welcome-for-xi-and-little-progress-on-ai" target="_blank" rel="noopener">Reuters</a> <a href="https://aljazeera.com/news/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi-amid-global-tensions" target="_blank" rel="noopener">Al Jazeera</a> <a href="https://deseret.com/politics/2026/12/14/russian-president-vladimir-putin-plans-to-join-global-summit-remotely-president-trump-leaves-out-zelenskyy" target="_blank" rel="noopener">Deseret News</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-header level-6" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">06</span>
+        <span class="card-title">Hegseth and the Lame-Duck Congress</span>
+        <span class="card-count">Sustained coverage</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">The Defense Bill Fails</div>
+              <div class="subtopic-detail">The Senate voted 56 to 42 early on December 20, short of the 60 needed, and left without passing the annual defense bill. Reports called it the end of a 65-year streak, as George said.</div>
+              <div class="subtopic-src"><a href="https://katv.com/news/nation-world/defense-bill-fails-in-senate-for-first-time-in-65-years" target="_blank" rel="noopener">TNND</a><a href="https://fortune.com/2026/12/20/pete-hegseth-pentagon-budget-congress-ndaa-defense-authorization-act-military-pay-raises-trump-battleship/" target="_blank" rel="noopener">Fortune</a><a href="https://washingtontimes.com/news/2026/dec/20/defense-policy-bill-stalled-65-year-streak" target="_blank" rel="noopener">Washington Times</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">A Footnote on the Streak</div>
+              <div class="subtopic-detail">Reason points out that the claim is only half true: in several earlier years, including 2020, the bill also slipped past the end of the calendar year before becoming law. The new Congress could still pass it.</div>
+              <div class="subtopic-src"><a href="https://reason.com/2026/12/16/congress-fails-to-pass-military-budget-bill/" target="_blank" rel="noopener">Reason</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Was It Hegseth?</div>
+              <div class="subtopic-detail">The Kents thought so, in part. Coverage puts the Iran war at the center of the impasse, with Democrats also objecting to the Pentagon's lack of openness under Hegseth. Republicans blame Democrats for blocking the bill.</div>
+              <div class="subtopic-src"><a href="https://washingtontimes.com/news/2026/dec/20/defense-policy-bill-stalled-65-year-streak" target="_blank" rel="noopener">Washington Times</a><a href="https://fortune.com/2026/12/20/pete-hegseth-pentagon-budget-congress-ndaa-defense-authorization-act-military-pay-raises-trump-battleship/" target="_blank" rel="noopener">Fortune</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Impeachment: Round Two?</div>
+              <div class="subtopic-detail">The House has already rejected one attempt, led by Republican Thomas Massie in November. Democrats have signaled they may try again in January. Conviction still takes two-thirds of the Senate, which is George's 11 Republican votes.</div>
+              <div class="subtopic-src"><a href="https://www.foxnews.com/politics/hegseth-could-face-new-impeachment-push-over-ukraine-aid-lawmakers-warn.amp" target="_blank" rel="noopener">Fox News</a><a href="https://pbs.org/newshour/show/hegseth-faces-impeachment-push-as-congress-returns-to-washington" target="_blank" rel="noopener">PBS NewsHour</a><a href="https://www.semafor.com/article/10/09/2026/democrats-unite-around-hegseth-impeachment-push" target="_blank" rel="noopener">Semafor</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">103 Confirmed, a Few Held Back</div>
+              <div class="subtopic-detail">The Senate approved a package of 103 nominees by 50 to 47. Eric Ueland, chosen to lead the GAO, was not in it: Republican Thom Tillis objected to moving a White House budget official to the nonpartisan watchdog.</div>
+              <div class="subtopic-src"><a href="https://www.wcax.com/2026/12/20/senate-confirms-more-than-100-trump-nominees-one-republican-majoritys-final-acts/?outputType=amp" target="_blank" rel="noopener">AP via WCAX</a><a href="https://news.bgov.com/bloomberg-government-news/senate-confirms-over-100-trump-nominees-in-final-days-of-session" target="_blank" rel="noopener">Bloomberg Government</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://katv.com/news/nation-world/defense-bill-fails-in-senate-for-first-time-in-65-years" target="_blank" rel="noopener">The National News Desk</a> <a href="https://fortune.com/2026/12/20/pete-hegseth-pentagon-budget-congress-ndaa-defense-authorization-act-military-pay-raises-trump-battleship/" target="_blank" rel="noopener">Fortune</a> <a href="https://washingtontimes.com/news/2026/dec/20/defense-policy-bill-stalled-65-year-streak" target="_blank" rel="noopener">Washington Times</a> <a href="https://reason.com/2026/12/16/congress-fails-to-pass-military-budget-bill/" target="_blank" rel="noopener">Reason</a> <a href="https://www.foxnews.com/politics/hegseth-could-face-new-impeachment-push-over-ukraine-aid-lawmakers-warn.amp" target="_blank" rel="noopener">Fox News</a> <a href="https://pbs.org/newshour/show/hegseth-faces-impeachment-push-as-congress-returns-to-washington" target="_blank" rel="noopener">PBS NewsHour</a> <a href="https://www.semafor.com/article/10/09/2026/democrats-unite-around-hegseth-impeachment-push" target="_blank" rel="noopener">Semafor</a> <a href="https://www.wcax.com/2026/12/20/senate-confirms-more-than-100-trump-nominees-one-republican-majoritys-final-acts/?outputType=amp" target="_blank" rel="noopener">Associated Press</a> <a href="https://news.bgov.com/bloomberg-government-news/senate-confirms-over-100-trump-nominees-in-final-days-of-session" target="_blank" rel="noopener">Bloomberg</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-header level-7" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">07</span>
+        <span class="card-title">Gaza, the West Bank and the Fading Two-State Idea</span>
+        <span class="card-count">Developing story</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">Eisenkot at Mar-a-Lago</div>
+              <div class="subtopic-detail">The meeting Francesca was waiting for took place on December 22. Trump said he would back Israel if it resumed fighting Hamas, should Hamas refuse to disarm. It was the leaders' first face-to-face session.</div>
+              <div class="subtopic-src"><a href="https://www.timesofisrael.com/liveblog-december-22-2026/" target="_blank" rel="noopener">Times of Israel</a><a href="https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html" target="_blank" rel="noopener">CNBC</a><a href="https://www.npr.org/2026/12/22/nx-s1-6088766/israels-new-pm-eisenkot-meets-trump-at-mar-a-lago" target="_blank" rel="noopener">NPR</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">3,000 More Settlement Homes</div>
+              <div class="subtopic-detail">Six days after taking office, the new government advanced plans for just over 3,000 homes in West Bank settlements, 938 of them with final approval. Al Jazeera's headline summed up the critics' view: different faces, same policies.</div>
+              <div class="subtopic-src"><a href="https://www.timesofisrael.com/israel-greenlights-new-settlement-construction-for-first-time-under-eisenkot-government/amp/" target="_blank" rel="noopener">Times of Israel</a><a href="https://aljazeera.com/news/2026/12/17/different-faces-same-policies-how-israel-approved-3000-west-bank-units" target="_blank" rel="noopener">Al Jazeera</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">A Promise to Curb Settler Violence</div>
+              <div class="subtopic-detail">Eisenkot has repeatedly condemned settler attacks while supporting settlements in principle. Reuters reported from a ransacked Palestinian home, where the owner hopes the prime minister will keep his word. Sally is waiting for the same thing.</div>
+              <div class="subtopic-src"><a href="https://al-monitor.com/originals/2026/12/home-ransacked-israeli-settlers-palestinian-hopes-eisenkot-will-be-good-his-word" target="_blank" rel="noopener">Reuters via Al-Monitor</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">Can Two States Coexist?</div>
+              <div class="subtopic-detail">Francesca recalled 25% support among Israelis. Pew asked a slightly different question this spring: whether the two could coexist peacefully. Only 17% of Israelis said yes and 56% said no. Among Palestinians in the West Bank and East Jerusalem, 21% said yes.</div>
+              <div class="subtopic-src"><a href="https://www.pewresearch.org/global/2026/09/15/many-israelis-and-palestinians-say-they-cannot-coexist-peacefully-and-explain-why/" target="_blank" rel="noopener">Pew Research</a><a href="https://www.jpost.com/israel-news/article-909184" target="_blank" rel="noopener">Jerusalem Post</a><a href="https://www.fingerlakes1.com/2026/09/16/most-israelis-and-west-bank-palestinians-doubt-peaceful-two-state-coexistence-pew-finds/" target="_blank" rel="noopener">FingerLakes1</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">How Americans See Israel</div>
+              <div class="subtopic-detail">Francesca's numbers were right: 60% of U.S. adults now view Israel unfavorably, up from 53% a year earlier. Among American Jews, 56% have little or no confidence in Netanyahu on world affairs.</div>
+              <div class="subtopic-src"><a href="https://www.pewresearch.org/short-reads/2026/04/07/negative-views-of-israel-netanyahu-continue-to-rise-among-americans-especially-young-people/" target="_blank" rel="noopener">Pew Research</a><a href="https://www.jta.org/2026/04/09/united-states/60-of-americans-have-an-unfavorable-view-of-israel-up-sharply-since-2022-survey-shows" target="_blank" rel="noopener">JTA</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://www.timesofisrael.com/liveblog-december-22-2026/" target="_blank" rel="noopener">Times of Israel</a> <a href="https://www.cnbc.com/2026/12/22/israel-eisenkot-trump.html" target="_blank" rel="noopener">CNBC</a> <a href="https://www.npr.org/2026/12/22/nx-s1-6088766/israels-new-pm-eisenkot-meets-trump-at-mar-a-lago" target="_blank" rel="noopener">NPR</a> <a href="https://aljazeera.com/news/2026/12/17/different-faces-same-policies-how-israel-approved-3000-west-bank-units" target="_blank" rel="noopener">Al Jazeera</a> <a href="https://al-monitor.com/originals/2026/12/home-ransacked-israeli-settlers-palestinian-hopes-eisenkot-will-be-good-his-word" target="_blank" rel="noopener">Al-Monitor</a> <a href="https://www.pewresearch.org/global/2026/09/15/many-israelis-and-palestinians-say-they-cannot-coexist-peacefully-and-explain-why/" target="_blank" rel="noopener">Pew Research Center</a> <a href="https://www.jpost.com/israel-news/article-909184" target="_blank" rel="noopener">Jerusalem Post</a> <a href="https://www.fingerlakes1.com/2026/09/16/most-israelis-and-west-bank-palestinians-doubt-peaceful-two-state-coexistence-pew-finds/" target="_blank" rel="noopener">FingerLakes1</a> <a href="https://www.jta.org/2026/04/09/united-states/60-of-americans-have-an-unfavorable-view-of-israel-up-sharply-since-2022-survey-shows" target="_blank" rel="noopener">JTA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="card-header level-8" onclick="toggle(this)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle(this);}">
+        <span class="card-rank">08</span>
+        <span class="card-title">A Shrinking President: Crypto Losses and Lame-Duck Talk</span>
+        <span class="card-count">Emerging story</span>
+        <span class="card-chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div class="subtopics-grid">
+            <div class="subtopic">
+              <div class="subtopic-title">The Family Won, Investors Lost</div>
+              <div class="subtopic-detail">George's figures hold up. Reuters estimates that the Trump family's crypto ventures have brought in more than $2 billion, while outside investors in five projects have lost more than $5.6 billion, much of it on paper.</div>
+              <div class="subtopic-src"><a href="https://www.nst.com.my/amp/business/corporate/2026/12/1589904/trump-linkedcrypto-token-plummets-investor-losses-hit-usus18bil" target="_blank" rel="noopener">Reuters via New Straits Times</a><a href="https://www.ibtimes.co.uk/trump-family-crypto-venture-wlfi-token-losses-1835935" target="_blank" rel="noopener">IBTimes UK</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">But Their Holdings Sank, Too</div>
+              <div class="subtopic-detail">A CNBC analysis found the family's remaining crypto stakes fell about 88% this year, from roughly $4.5 billion to $540 million. The profits already taken out were not affected.</div>
+              <div class="subtopic-src"><a href="https://financefeeds.com/trump-crypto-holdings-lose-4-billion-cnbc/" target="_blank" rel="noopener">FinanceFeeds on CNBC</a><a href="https://cryptobriefing.com/trump-family-crypto-holdings-lose-4-billion/" target="_blank" rel="noopener">Crypto Briefing on CNBC</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">The Phrase He Hates</div>
+              <div class="subtopic-detail">Bloomberg reports Trump entering 2027 as a lame duck facing resistance from his own party. The Washington Post, as relayed by AlterNet, found officials using the same words. John's "Shrinking Donald Trump" page drew on a Post article on this theme.</div>
+              <div class="subtopic-src"><a href="https://www.thestar.com.my/news/world/2026/12/20/trump-enters-2027-as-a-lame-duck-with-his-own-party-pushing-back" target="_blank" rel="noopener">Bloomberg via The Star</a><a href="https://www.alternet.org/trump-power-midterms-fading/" target="_blank" rel="noopener">AlterNet on WaPo</a></div>
+            </div>
+            <div class="subtopic">
+              <div class="subtopic-title">A View from the Right</div>
+              <div class="subtopic-detail">National Review's Corner called him the lamest of lame ducks after the midterms, and said the real test is whether Republicans stop fearing him. One former aide told Bloomberg he may still prove among the strongest lame ducks yet.</div>
+              <div class="subtopic-src"><a href="https://www.nationalreview.com/corner/donald-trump-is-now-the-lamest-of-lame-ducks/amp/" target="_blank" rel="noopener">National Review</a><a href="https://www.thestar.com.my/news/world/2026/12/20/trump-enters-2027-as-a-lame-duck-with-his-own-party-pushing-back" target="_blank" rel="noopener">Bloomberg via The Star</a></div>
+            </div>
+          </div>
+          <div class="section-sources">
+            <strong>Sources:</strong>
+            <a href="https://www.nst.com.my/amp/business/corporate/2026/12/1589904/trump-linkedcrypto-token-plummets-investor-losses-hit-usus18bil" target="_blank" rel="noopener">Reuters</a> <a href="https://www.ibtimes.co.uk/trump-family-crypto-venture-wlfi-token-losses-1835935" target="_blank" rel="noopener">IBTimes UK</a> <a href="https://financefeeds.com/trump-crypto-holdings-lose-4-billion-cnbc/" target="_blank" rel="noopener">FinanceFeeds</a> <a href="https://cryptobriefing.com/trump-family-crypto-holdings-lose-4-billion/" target="_blank" rel="noopener">Crypto Briefing</a> <a href="https://www.thestar.com.my/news/world/2026/12/20/trump-enters-2027-as-a-lame-duck-with-his-own-party-pushing-back" target="_blank" rel="noopener">Bloomberg</a> <a href="https://www.alternet.org/trump-power-midterms-fading/" target="_blank" rel="noopener">AlterNet</a> <a href="https://www.nationalreview.com/corner/donald-trump-is-now-the-lamest-of-lame-ducks/amp/" target="_blank" rel="noopener">National Review</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div style="font-size:11px;">
+      AfterWord compiled for BOLLI Current Events Discussion Group · Session of December 22, 2026 · Coverage synthesized across 35 outlets<br>
+      Coverage levels are an editorial judgment, not a count of articles · Some links may require a subscription<br>
+      Prepared with Claude as collaborator · <a href="https://jhnday.github.io/CrntEvnts" target="_blank" rel="noopener">jhnday.github.io/CrntEvnts</a> · Next session: January 5, 2027 — Zoom
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.card-chevron');
+    const isOpen = body.classList.contains('expanded');
+
+    // Collapse all
+    document.querySelectorAll('.card-body').forEach(b => b.classList.remove('expanded'));
+    document.querySelectorAll('.card-chevron').forEach(c => c.classList.remove('rotated'));
+
+    // Expand clicked (if it was closed)
+    if (!isOpen) {
+      body.classList.add('expanded');
+      chevron.classList.add('rotated');
+      setTimeout(() => header.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  }
+</script>
+<!-- VIZ-TRACKING:START -->
+<script>
+(function () {
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyCgndleqbDkjn1CWYFXflq0fegQRHkHE1S7gmlvnny8lA_rGsWZEqtz4shNoJ1ZanI6A/exec';
+  if (location.protocol === 'file:') return;
+  function send(where) {
+    try {
+      fetch(ENDPOINT, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        body: new URLSearchParams({ viz: document.title || location.pathname, location: where })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function fallback() {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown'; } catch (e) { return 'Unknown'; }
+  }
+  fetch('https://ipapi.co/json/')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var place = [d.city, d.region, d.country_name].filter(Boolean).join(', ');
+      send(place || fallback());
+    })
+    .catch(function () { send(fallback()); });
+})();
+</script>
+<!-- VIZ-TRACKING:END -->
+</body>
+</html>
